@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smartphone School · நம்ம ஸ்மார்ட்போன் பள்ளி</title>
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --brand:#4f46e5; --amber:#f59e0b; --green:#16a34a; --red:#dc2626; --card:rgba(255,255,255,.92); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:"Latha","Nirmala UI","Noto Sans Tamil","Segoe UI",system-ui,sans-serif; color:var(--ink); min-height:100vh; background:#f8fafc;
+    background-image: radial-gradient(circle at 8% 10%,#c7d2fe 0,transparent 40%), radial-gradient(circle at 92% 18%,#fbcfe8 0,transparent 35%),
+      radial-gradient(circle at 50% 100%,#bae6fd 0,transparent 45%);
+    background-attachment:fixed;
+  }
+  button, input { font-family:inherit; }
+  .hidden { display:none !important; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 18px 30px; position:relative; z-index:1; }
+
+  /* Navigation */
+  .nav { display:flex; justify-content:space-between; align-items:center; padding:18px 0; gap:12px; flex-wrap:wrap; }
+  .brand { font-size:1.3rem; font-weight:800; display:flex; align-items:center; gap:10px; }
+  .logo { width:44px; height:44px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.4rem;
+    background:linear-gradient(145deg,#6366f1,#7c3aed); box-shadow:0 8px 18px rgba(99,102,241,.35); }
+  .navr { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .pill { position:relative; overflow:hidden; padding:10px 16px; border-radius:99px; border:1px solid #c7d2fe; background:rgba(255,255,255,.9); color:var(--brand); font-weight:700; font-size:.98rem; cursor:pointer; white-space:nowrap; }
+  .pill.solid { background:var(--brand); color:#fff; border-color:var(--brand); box-shadow:0 6px 14px rgba(79,70,229,.3); }
+
+  /* Hero */
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; padding:24px 0 10px; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; text-align:center; } .hero .btnrow { justify-content:center; } }
+  .tag { display:inline-block; background:#e0e7ff; color:var(--brand); font-weight:700; padding:6px 14px; border-radius:99px; font-size:.95rem; margin-bottom:14px; }
+  .hero h1 { font-size:2.5rem; line-height:1.4; margin-bottom:14px; }
+  .hero h1 .grad { background:linear-gradient(90deg,#4f46e5,#db2777,#4f46e5); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 4s linear infinite; }
+  @keyframes shine { to { background-position:200% center; } }
+  .hero p { font-size:1.12rem; color:var(--muted); line-height:1.75; margin-bottom:22px; }
+  .btnrow { display:flex; gap:12px; flex-wrap:wrap; }
+  .big { position:relative; overflow:hidden; padding:16px 26px; border:none; border-radius:18px; font-size:1.1rem; font-weight:700; cursor:pointer; color:#fff;
+    background:linear-gradient(145deg,#6366f1,#4f46e5); box-shadow:0 8px 0 #3730a3, 0 14px 24px rgba(79,70,229,.3); transition:transform .1s, box-shadow .1s; }
+  .big:active { transform:translateY(4px); box-shadow:0 4px 0 #3730a3; }
+  .big.alt { background:#fff; color:var(--brand); box-shadow:0 8px 0 #c7d2fe, 0 14px 24px rgba(15,23,42,.08); }
+  .big.alt:active { box-shadow:0 4px 0 #c7d2fe; }
+
+  .mock-wrap { position:relative; width:280px; margin:0 auto; transition:transform .2s ease; }
+  .mock { width:260px; height:470px; border-radius:42px; margin:0 auto; padding:14px; background:linear-gradient(145deg,#1e293b,#020617);
+    box-shadow:0 30px 60px rgba(15,23,42,.35); animation:float-phone 5s ease-in-out infinite; }
+  @keyframes float-phone { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
+  .mscreen { height:100%; border-radius:30px; padding:30px 14px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-content:start;
+    background:linear-gradient(170deg,#7dd3fc,#a5b4fc 60%,#f0abfc); }
+  .mclock { grid-column:1/-1; text-align:center; font-size:2.2rem; font-weight:300; }
+  .mi { width:54px; height:54px; border-radius:16px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:1.5rem;
+    box-shadow:0 6px 12px rgba(15,23,42,.15); justify-self:center; cursor:pointer; transition:transform .15s; }
+  .mi:hover { transform:scale(1.12); animation:wiggle .5s ease; }
+  @keyframes wiggle { 0%,100% { transform:rotate(0); } 25% { transform:rotate(-6deg); } 75% { transform:rotate(6deg); } }
+  .float { position:absolute; background:#fff; border-radius:16px; padding:10px 14px; box-shadow:0 12px 24px rgba(15,23,42,.15); font-weight:700; font-size:.92rem; cursor:pointer; }
+  .f1 { left:-30px; top:70px; } .f2 { right:-24px; bottom:90px; }
+
+  /* Stats and sections */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:28px 0 8px; }
+  @media (max-width:700px) { .stats { grid-template-columns:repeat(2,1fr); } }
+  .stat { background:var(--card); border-radius:20px; padding:18px; text-align:center; box-shadow:0 10px 24px rgba(79,70,229,.08); transition:transform .25s ease, box-shadow .25s ease; }
+  .stat:hover { transform:translateY(-5px); box-shadow:0 18px 34px rgba(79,70,229,.18); }
+  .stat b { display:block; font-size:1.8rem; color:var(--brand); }
+  .stat span { color:var(--muted); font-size:.95rem; }
+  .sec { margin:46px 0 18px; text-align:center; }
+  .sec h2 { font-size:1.8rem; }
+  .sec p { color:var(--muted); margin-top:6px; }
+  .feats { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; }
+  .feat { background:var(--card); border-radius:22px; padding:22px; box-shadow:0 10px 24px rgba(79,70,229,.08); transition:transform .25s ease, box-shadow .25s ease; }
+  .feat:hover { transform:translateY(-5px); box-shadow:0 18px 34px rgba(79,70,229,.18); }
+  .feat .fi { font-size:2rem; margin-bottom:8px; }
+  .feat h3 { font-size:1.1rem; margin-bottom:6px; }
+  .feat p { color:var(--muted); line-height:1.6; font-size:.98rem; }
+
+  /* Lesson cards */
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; }
+  .lcard { position:relative; background:#fff; border-radius:24px; padding:22px; cursor:pointer; border:1px solid #eef2ff;
+    box-shadow:0 12px 28px rgba(79,70,229,.1); transition:transform .2s, box-shadow .25s ease; display:flex; flex-direction:column; gap:10px; }
+  .lcard:hover { box-shadow:0 18px 34px rgba(79,70,229,.2); }
+  .lcard .ico { width:62px; height:62px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:1.9rem;
+    background:linear-gradient(145deg,#a5b4fc,#6366f1); box-shadow:0 8px 18px rgba(99,102,241,.3); }
+  .lcard h3 { font-size:1.15rem; line-height:1.5; }
+  .lcard p { color:var(--muted); line-height:1.6; font-size:.98rem; }
+  .lmeta { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; }
+  .chip { font-size:.85rem; font-weight:700; padding:4px 12px; border-radius:99px; background:#e0e7ff; color:var(--brand); }
+  .chip.ok { background:#dcfce7; color:#166534; }
+  .badge-done { position:absolute; top:14px; right:14px; background:#22c55e; color:#fff; font-size:.8rem; font-weight:700; padding:4px 10px; border-radius:99px; }
+
+  .steps3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  @media (max-width:800px) { .steps3 { grid-template-columns:1fr; } }
+  .step3 { background:var(--card); border-radius:22px; padding:22px; text-align:center; box-shadow:0 10px 24px rgba(79,70,229,.08); transition:transform .25s ease, box-shadow .25s ease; }
+  .step3:hover { transform:translateY(-5px); box-shadow:0 18px 34px rgba(79,70,229,.18); }
+  .step3 .n { width:44px; height:44px; margin:0 auto 10px; border-radius:50%; background:linear-gradient(145deg,#f59e0b,#f97316); color:#fff;
+    font-weight:800; display:flex; align-items:center; justify-content:center; font-size:1.2rem; }
+  .step3 p { color:var(--muted); line-height:1.6; }
+
+  .tips { background:linear-gradient(135deg,#312e81,#4f46e5); color:#fff; border-radius:28px; padding:30px; margin-top:40px;
+    display:grid; grid-template-columns:1fr 1fr; gap:12px 28px; }
+  @media (max-width:800px) { .tips { grid-template-columns:1fr; } }
+  .tips li { list-style:none; line-height:1.6; font-size:1.02rem; }
+  .tips h3 { grid-column:1/-1; font-size:1.3rem; }
+  .foot { text-align:center; color:var(--muted); padding:40px 0 10px; font-size:.95rem; line-height:1.7; }
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity:1; transform:none; }
+
+  /* Lesson stage */
+  .stage { display:grid; grid-template-columns:1fr auto; gap:36px; align-items:start; padding:10px 0 20px; }
+  @media (max-width:900px) { .stage { grid-template-columns:1fr; justify-items:center; } }
+  .guide { background:rgba(255,255,255,.94); border:1px solid rgba(255,255,255,.9); border-radius:28px; padding:26px;
+    box-shadow:0 20px 50px rgba(79,70,229,.15); width:100%; max-width:500px; }
+  .guide-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .lesson-name { font-size:1.1rem; font-weight:700; color:var(--brand); }
+  .step-chip { font-size:.95rem; color:var(--muted); font-weight:700; }
+  .bar { height:10px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin:14px 0 18px; }
+  .fill { height:100%; width:0; background:linear-gradient(90deg,#4ade80,#22d3ee); border-radius:99px; transition:width .5s ease; }
+  .guide-text { font-size:1.45rem; line-height:1.75; min-height:120px; }
+  .w { display:inline-block; opacity:0; animation:word-in .45s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes word-in { from { opacity:0; transform:translateY(10px) scale(.96); filter:blur(3px); } to { opacity:1; transform:none; filter:none; } }
+  .hint { margin-top:14px; padding:12px 16px; border-radius:14px; font-size:1.1rem; line-height:1.6; background:#fef3c7;
+    border-left:5px solid var(--amber); min-height:58px; transition:all .3s; }
+  .hint.warn { background:#fee2e2; border-color:var(--red); color:#991b1b; }
+  .btns { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+  .btn { position:relative; overflow:hidden; font-size:1.05rem; font-weight:700; padding:14px 8px; border:none; border-radius:16px; background:#e2e8f0; color:var(--ink); cursor:pointer;
+    transition:transform .1s, box-shadow .1s; box-shadow:0 4px 0 #cbd5e1; }
+  .btn:active { transform:translateY(3px); box-shadow:0 1px 0 #cbd5e1; }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .btn.primary { background:linear-gradient(145deg,#6366f1,#4f46e5); color:#fff; box-shadow:0 4px 0 #3730a3; }
+  .btn.wide { grid-column:1/-1; }
+
+  /* Mini game */
+  .game-title { font-weight:700; color:var(--brand); margin-bottom:8px; font-size:1.05rem; }
+  .game-prompt { font-size:1.1rem; color:var(--muted); }
+  .game-target { font-size:1.9rem; font-weight:800; margin:8px 0 16px; color:var(--ink); }
+  .game-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .game-btn { position:relative; border:2px solid #e2e8f0; background:#fff; border-radius:18px; padding:14px 6px; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:4px; font-weight:700; color:var(--ink); box-shadow:0 4px 0 #e2e8f0; transition:transform .1s; user-select:none; }
+  .game-btn:active { transform:translateY(3px); box-shadow:0 1px 0 #e2e8f0; }
+  .game-btn .gi { font-size:1.8rem; }
+  .game-btn .gt { font-size:.95rem; line-height:1.3; }
+  .game-btn.right { background:#dcfce7; border-color:#22c55e; }
+  .game-btn.wrong { background:#fee2e2; border-color:#ef4444; }
+  .game-btn.holding { border-color:var(--amber); box-shadow:0 0 0 8px rgba(245,158,11,.3); }
+  .game-msg { margin-top:12px; font-weight:700; min-height:1.6em; font-size:1.05rem; }
+  .result { text-align:center; }
+  .result .stars { font-size:2.4rem; letter-spacing:4px; animation:pop .6s; }
+  .result h2 { color:var(--green); margin:8px 0; }
+  .result p { color:var(--muted); margin-bottom:14px; }
+  .result .btn { width:100%; margin-top:8px; }
+
+  /* Smartphone */
+  .phone-col { display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .phone { position:relative; width:340px; height:700px; border-radius:48px; padding:14px;
+    background:linear-gradient(145deg,#1e293b,#020617); box-shadow:0 30px 60px rgba(15,23,42,.4), inset 0 0 0 2px #475569; transition:box-shadow .3s; }
+  .phone.shake { animation:shake .45s; }
+  .phone.glow { box-shadow:0 30px 60px rgba(15,23,42,.4), 0 0 40px rgba(250,204,21,.55), inset 0 0 0 2px #facc15; }
+  .side { position:absolute; right:-6px; width:6px; border:none; border-radius:3px; background:#64748b; cursor:pointer; padding:0; }
+  .s-up { top:150px; height:56px; }
+  .s-down { top:214px; height:56px; }
+  .s-pow { top:290px; height:70px; background:#94a3b8; }
+  .slabel { position:absolute; right:-92px; font-size:.8rem; font-weight:700; color:var(--muted); white-space:nowrap; }
+  .sl-up { top:164px; } .sl-down { top:228px; } .sl-pow { top:306px; }
+  .legend { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+  .legend span { background:#fff; border-radius:99px; padding:6px 12px; font-size:.92rem; font-weight:700; box-shadow:0 2px 6px rgba(15,23,42,.1); }
+
+  .screen { position:relative; width:100%; height:100%; border-radius:36px; overflow:hidden; background:#000; transition:filter .3s; }
+  .screen.dark::after { content:""; position:absolute; inset:0; background:rgba(0,0,0,.5); pointer-events:none; z-index:45; }
+  .view { position:absolute; inset:0; padding:46px 16px 20px; z-index:1; display:flex; flex-direction:column;
+    opacity:0; transform:scale(.98); pointer-events:none; transition:opacity .35s, transform .35s; }
+  .view.active { opacity:1; transform:none; pointer-events:auto; z-index:2; }
+  .statusbar { position:absolute; top:0; left:0; right:0; height:36px; z-index:22; display:flex; justify-content:space-between; align-items:center;
+    padding:0 22px; font-size:.75rem; font-weight:700; color:#0f172a; cursor:grab; touch-action:none; }
+
+  .v-off { background:#000; align-items:center; justify-content:center; color:#94a3b8; text-align:center; gap:10px; font-size:.95rem; }
+  .v-lock { background:linear-gradient(160deg,#6366f1,#ec4899 70%,#f59e0b); color:#fff; align-items:center; text-align:center; }
+  .clock-big { font-size:3.4rem; font-weight:300; margin-top:40px; }
+  .date-sm { font-size:1rem; }
+  .swipe-up { margin-top:auto; margin-bottom:14px; padding:16px 22px; border-radius:99px; background:rgba(255,255,255,.95); color:#312e81;
+    font-size:1.05rem; font-weight:700; box-shadow:0 10px 25px rgba(0,0,0,.2); cursor:grab; touch-action:none; user-select:none; }
+  .swipe-up small { display:block; font-size:.9rem; font-weight:400; margin-top:2px; }
+
+  .v-home { background:linear-gradient(170deg,#7dd3fc,#a5b4fc 60%,#f0abfc); padding-top:60px; }
+  .clock-sm { text-align:center; font-size:2.6rem; font-weight:300; }
+  .date-dark { text-align:center; color:#1e293b; margin-bottom:22px; font-size:.95rem; }
+  .apps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 4px; justify-items:center; }
+  .app-wrap { display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; width:100%; }
+  .app { width:62px; height:62px; border:none; border-radius:18px; font-size:1.6rem; cursor:pointer; background:#fff;
+    box-shadow:0 8px 16px rgba(15,23,42,.18); display:flex; align-items:center; justify-content:center; transition:transform .15s; }
+  .app:hover { animation:wiggle .5s ease; transform:scale(1.06); }
+  .app.a-phone { background:linear-gradient(145deg,#4ade80,#16a34a); }
+  .app.a-cam { background:linear-gradient(145deg,#e2e8f0,#64748b); }
+  .app.a-set { background:linear-gradient(145deg,#cbd5e1,#475569); }
+  .app.a-web { background:linear-gradient(145deg,#fdba74,#f97316); }
+  .app.a-map { background:linear-gradient(145deg,#bbf7d0,#22c55e); }
+  .app-label { font-size:.72rem; font-weight:700; color:#0f172a; text-align:center; line-height:1.2; white-space:nowrap; }
+  .wa-ic { width:44px; height:44px; display:block; }
+
+  .v-phoneapp { background:#0f172a; color:#fff; padding:44px 0 0; }
+  .tabpanel { display:none; flex:1; flex-direction:column; padding:12px 14px 84px; overflow:hidden; }
+  .tabpanel.active { display:flex; }
+  .head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:1.2rem; font-weight:700; }
+  .display { font-size:1.9rem; letter-spacing:5px; min-height:52px; text-align:center; font-weight:600; margin-top:6px; }
+  .keypad { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; justify-items:center; margin-top:10px; }
+  .key { width:60px; height:60px; border-radius:50%; border:none; background:#1e293b; color:#fff; font-size:1.6rem; font-weight:600; cursor:pointer; transition:transform .1s, background .2s; }
+  .key:active { transform:scale(.9); background:#334155; }
+  .callbtn { width:74px; height:74px; border-radius:50%; border:none; color:#fff; font-size:1.8rem; cursor:pointer; margin:14px auto 0;
+    background:linear-gradient(145deg,#4ade80,#16a34a); box-shadow:0 10px 24px rgba(34,197,94,.45); }
+  .row { display:flex; gap:12px; align-items:center; background:#1e293b; padding:12px; border-radius:16px; margin-bottom:10px; color:#fff; }
+  .row .name { font-weight:700; }
+  .row .num { font-size:.85rem; color:#94a3b8; }
+  .roundbtn { width:42px; height:42px; border-radius:50%; border:none; background:#4f46e5; color:#fff; font-size:1.5rem; cursor:pointer; box-shadow:0 6px 14px rgba(79,70,229,.35); }
+  .tabbar { position:absolute; left:0; right:0; bottom:0; height:70px; z-index:5; display:flex; background:#020617; border-top:1px solid #1e293b; }
+  .tab { flex:1; background:none; border:none; color:#94a3b8; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:1.3rem; cursor:pointer; }
+  .tab span { font-size:.75rem; }
+  .tab.on { color:#4ade80; }
+  .tab.on span { font-weight:700; }
+
+  .dp { width:46px; height:46px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:1.5rem; box-shadow:0 2px 6px rgba(0,0,0,.2); }
+  .dp-nature { background:linear-gradient(180deg,#7dd3fc 0%,#fde68a 55%,#166534 56%,#15803d 100%); }
+  .dp-sea { background:linear-gradient(180deg,#38bdf8 0%,#0ea5e9 50%,#facc15 100%); }
+  .dp-family { background:linear-gradient(145deg,#fbcfe8,#c4b5fd); }
+  .dp-tree { background:linear-gradient(180deg,#bae6fd,#86efac 60%,#166534); }
+
+  .slider-track { position:relative; width:250px; height:68px; border-radius:99px; margin-top:40px; background:rgba(255,255,255,.18);
+    display:flex; align-items:center; padding:0 6px; cursor:grab; touch-action:none; user-select:none; }
+  .slide-knob { width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem;
+    background:linear-gradient(145deg,#4ade80,#16a34a); box-shadow:0 8px 18px rgba(34,197,94,.45); }
+  .slide-text { position:absolute; left:0; right:0; text-align:center; font-weight:700; font-size:.95rem; color:#fff; pointer-events:none; }
+
+  .v-incoming, .v-waincoming { background:linear-gradient(170deg,#065f46,#0f172a); color:#fff; align-items:center; justify-content:center; text-align:center; }
+  .v-call, .v-wacall { background:linear-gradient(170deg,#4c1d95,#1e3a8a); color:#fff; align-items:center; justify-content:center; text-align:center; }
+  .v-wavideo { background:linear-gradient(170deg,#0f766e,#022c22); color:#fff; align-items:center; justify-content:center; text-align:center; }
+  .avatar { width:120px; height:120px; border-radius:50%; margin-bottom:14px; background:linear-gradient(145deg,#fde68a,#fb923c);
+    display:flex; align-items:center; justify-content:center; font-size:3.6rem; animation:ring 1.6s infinite; }
+  @keyframes ring { 0% { box-shadow:0 0 0 0 rgba(251,146,60,.6); } 70% { box-shadow:0 0 0 22px rgba(251,146,60,0); } 100% { box-shadow:0 0 0 0 rgba(251,146,60,0); } }
+  .caller { font-size:1.5rem; font-weight:700; }
+  .call-status { font-size:1.05rem; opacity:.85; margin:6px 0 10px; }
+  .timer { font-size:1.6rem; color:#86efac; font-weight:700; min-height:1.8em; }
+  .endbtn, .declinebtn { width:74px; height:74px; border-radius:50%; border:none; color:#fff; font-size:1.8rem; cursor:pointer;
+    background:linear-gradient(145deg,#f87171,#dc2626); box-shadow:0 10px 24px rgba(220,38,38,.45); }
+  .endbtn { margin-top:40px; }
+  .declinebtn { margin-top:24px; }
+
+  .v-form { background:#f8fafc; color:var(--ink); }
+  .lbl { font-size:.95rem; color:var(--muted); margin:12px 0 6px; display:block; }
+  .field { width:100%; padding:14px; border-radius:14px; border:2px solid #e2e8f0; font-size:1.2rem; outline:none; background:#fff; color:var(--ink); }
+  .field:focus { border-color:#6366f1; box-shadow:0 0 0 4px rgba(99,102,241,.15); }
+  .savebtn { margin-top:auto; padding:16px; border:none; border-radius:16px; cursor:pointer; background:linear-gradient(145deg,#4ade80,#16a34a);
+    color:#fff; font-size:1.2rem; font-weight:700; box-shadow:0 8px 18px rgba(22,163,74,.35); }
+
+  .v-wa { background:#fff; color:var(--ink); padding-top:44px; }
+  .bar-top { background:#075e54; color:#fff; margin:-44px -16px 10px; padding:48px 16px 14px; font-weight:700; font-size:1.1rem;
+    display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .bar-top .who { display:flex; align-items:center; gap:10px; }
+  .bar-top .dp { width:34px; height:34px; font-size:1rem; }
+  .bar-top .ic { background:none; border:none; color:#fff; font-size:1.2rem; cursor:pointer; padding:4px; }
+  .bar-top .wa-small { width:26px; height:26px; display:block; }
+  .chat { display:flex; gap:12px; align-items:center; padding:12px 4px; border:none; border-bottom:1px solid #e2e8f0; background:#fff; width:100%; text-align:left; cursor:pointer; }
+  .chat .nm { font-weight:700; font-size:1.05rem; }
+  .chat .lm { font-size:.85rem; color:var(--muted); }
+  .v-wachat { background:#e5ddd5; color:var(--ink); padding-top:44px; }
+  .chatbox { flex:1; overflow:auto; display:flex; flex-direction:column; }
+  .bub { background:#fff; padding:10px 14px; border-radius:12px; max-width:80%; margin:8px 0; box-shadow:0 1px 2px rgba(0,0,0,.1); font-size:1rem; word-wrap:break-word; }
+  .bub.me { background:#dcf8c6; margin-left:auto; }
+  .meta { display:flex; justify-content:flex-end; align-items:center; gap:6px; font-size:.72rem; color:#64748b; margin-top:4px; }
+  .tk { font-weight:700; letter-spacing:-2px; }
+  .tk.seen { color:#2563eb; letter-spacing:0; }
+  .photo-bub { background:#fff; padding:6px; border-radius:12px; width:200px; margin:8px auto 8px 0; box-shadow:0 1px 2px rgba(0,0,0,.1); cursor:pointer; border:none; text-align:left; }
+  .photo-thumb { height:120px; border-radius:8px; font-size:3rem; background:linear-gradient(180deg,#7dd3fc 0%,#fde68a 55%,#166534 56%,#15803d 100%);
+    display:flex; align-items:center; justify-content:center; }
+  .photo-cap { font-size:.9rem; padding:6px 4px 2px; color:#334155; }
+  .composer { display:flex; gap:8px; align-items:center; margin-top:8px; }
+  .msg-in { flex:1; padding:12px 16px; border-radius:99px; border:1px solid #cbd5e1; font-size:1rem; outline:none; background:#fff; color:var(--ink); }
+  .msg-in:focus { border-color:#075e54; }
+  .send { width:46px; height:46px; border-radius:50%; border:none; background:#075e54; color:#fff; font-size:1.1rem; cursor:pointer; }
+  .v-photo { background:#000; color:#fff; padding-top:46px; }
+  .photo-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:1.05rem; }
+  .close { width:44px; height:44px; border-radius:50%; border:none; background:rgba(255,255,255,.2); color:#fff; font-size:1.3rem; cursor:pointer; }
+  .photo-full { flex:1; border-radius:16px; font-size:6rem; background:linear-gradient(180deg,#7dd3fc 0%,#fde68a 55%,#166534 56%,#15803d 100%);
+    display:flex; align-items:center; justify-content:center; }
+
+  /* Power menu, restart, emergency */
+  .v-poweroff { background:#0f172a; color:#fff; align-items:center; justify-content:center; text-align:center; gap:14px; }
+  .slidebar { width:88%; padding:18px; border-radius:99px; background:#fff; color:#0f172a; font-weight:700; font-size:1.05rem; cursor:grab; touch-action:none; user-select:none; }
+  .bigbtn { width:86%; padding:14px 18px; border-radius:18px; border:none; background:#fff; color:#1e293b; font-weight:700; font-size:1rem; cursor:pointer; box-shadow:0 6px 0 #cbd5e1; }
+  .bigbtn.danger { background:#fee2e2; color:#991b1b; box-shadow:0 6px 0 #fca5a5; }
+  .v-restart { background:#111827; color:#fff; align-items:center; justify-content:center; text-align:center; gap:18px; }
+  .spin { font-size:3.4rem; animation:spin 1.2s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .v-emerg { background:#7f1d1d; color:#fff; align-items:center; justify-content:center; text-align:center; gap:16px; }
+
+  /* Back cover and SIM */
+  .v-back, .v-backopen, .v-side, .v-tray, .v-taken { background:linear-gradient(170deg,#475569,#1e293b); color:#fff; align-items:center; justify-content:center; text-align:center; gap:16px; }
+  .simhole { position:absolute; left:10px; top:44%; width:20px; height:20px; border-radius:50%; background:#020617; border:3px solid #facc15; cursor:pointer; z-index:3; }
+  .simcard { width:150px; height:96px; border-radius:12px; border:none; background:linear-gradient(145deg,#fde68a,#f59e0b); color:#1e293b; font-weight:700; cursor:pointer; box-shadow:0 8px 16px rgba(0,0,0,.3); }
+  .sidebox { width:70px; height:240px; border-radius:14px; background:linear-gradient(90deg,#1e293b,#334155); position:relative; }
+
+  .qpanel { position:absolute; top:0; left:0; right:0; z-index:24; background:rgba(248,250,252,.97); border-radius:0 0 28px 28px;
+    padding:44px 14px 14px; box-shadow:0 16px 30px rgba(15,23,42,.3); transform:translateY(-105%); transition:transform .4s ease;
+    display:flex; flex-direction:column; gap:10px; color:var(--ink); }
+  .qpanel.open { transform:none; }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .tile { border:none; border-radius:16px; padding:12px 8px; cursor:pointer; background:#e2e8f0; color:var(--ink); font-size:.92rem; font-weight:700; text-align:center; transition:background .2s, color .2s; }
+  .tile .ico { display:block; font-size:1.5rem; margin-bottom:2px; }
+  .tile.on { background:linear-gradient(145deg,#6366f1,#4f46e5); color:#fff; }
+  .qrow { background:#fff; border-radius:16px; padding:12px; font-weight:700; font-size:1rem; display:flex; flex-direction:column; gap:6px; }
+  .qrow input { width:100%; accent-color:#6366f1; }
+  .pullup { margin:4px auto 0; padding:8px 16px; border-radius:99px; background:#cbd5e1; font-weight:700; font-size:.9rem; cursor:grab; touch-action:none; user-select:none; }
+
+  .volpanel { position:absolute; right:12px; top:50%; width:46px; height:260px; border-radius:24px; background:rgba(55,65,81,.88); color:#fff;
+    z-index:35; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:14px 0;
+    opacity:0; transform:translateY(-50%) translateX(20px); transition:opacity .25s, transform .25s; pointer-events:none; }
+  .volpanel.show { opacity:1; transform:translateY(-50%); }
+  .vdots { font-size:1.1rem; letter-spacing:1px; line-height:1; }
+  .vbar { flex:1; width:12px; margin:8px 0; background:#94a3b8; border-radius:6px; position:relative; overflow:hidden; }
+  .vfill { position:absolute; left:0; right:0; bottom:0; height:50%; background:#fff; transition:height .2s; }
+  .vicon { font-size:1.2rem; }
+
+  .toast { position:absolute; left:50%; bottom:80px; transform:translateX(-50%) translateY(20px); background:rgba(15,23,42,.9); color:#fff;
+    padding:10px 18px; border-radius:99px; opacity:0; transition:.3s; font-size:.95rem; z-index:30; white-space:nowrap; pointer-events:none; }
+  .toast.show { opacity:1; transform:translateX(-50%); }
+
+  /* Keypad phone: red end-call key is the on/off key */
+  .kphone { width:290px; padding:18px 16px 22px; border-radius:34px; background:linear-gradient(145deg,#334155,#0f172a);
+    box-shadow:0 30px 60px rgba(15,23,42,.4); display:flex; flex-direction:column; gap:14px; align-items:center; }
+  .kscreen { width:100%; height:120px; border-radius:12px; background:#111; color:#64748b; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:1.2rem; box-shadow:inset 0 0 0 4px #222; text-align:center; padding:8px; }
+  .kscreen:not(.off) { background:#bef264; color:#14532d; box-shadow:inset 0 0 0 4px #4d7c0f; }
+  .kkeys { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; width:100%; }
+  .kkey { height:44px; border-radius:12px; border:none; background:#1e293b; color:#fff; font-size:1.2rem; font-weight:700; }
+  .kbot { display:flex; gap:24px; justify-content:center; width:100%; }
+  .kcall, .kpow { width:92px; height:60px; border-radius:99px; border:none; color:#fff; font-size:1.6rem; cursor:pointer; }
+  .kcall { background:linear-gradient(145deg,#4ade80,#16a34a); }
+  .kpow { background:linear-gradient(145deg,#f87171,#dc2626); box-shadow:0 8px 18px rgba(220,38,38,.4); }
+
+  .target { animation:glow 1.1s infinite; outline:3px solid var(--amber); outline-offset:3px; z-index:5; }
+  .holding { animation:holdPulse .9s linear forwards; }
+  .ripple { position:absolute; border-radius:50%; background:rgba(255,255,255,.6); transform:scale(0); animation:ripple .6s linear; pointer-events:none; }
+  @keyframes shake { 0%,100% { transform:translateX(0); } 20% { transform:translateX(-10px); } 40% { transform:translateX(10px); } 60% { transform:translateX(-6px); } 80% { transform:translateX(6px); } }
+  @keyframes glow { 0%,100% { box-shadow:0 0 0 0 rgba(245,158,11,.7); } 50% { box-shadow:0 0 0 12px rgba(245,158,11,0); } }
+  @keyframes holdPulse { 0% { transform:scale(1); } 100% { transform:scale(.93); } }
+  @keyframes ripple { to { transform:scale(4); opacity:0; } }
+  @keyframes pop { 0% { transform:scale(.3); } 70% { transform:scale(1.15); } 100% { transform:scale(1); } }
+  @media (max-width:420px) { .phone { width:310px; height:660px; } }
+
+  .bubbles { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .bubble { position:absolute; bottom:-80px; border-radius:50%; background:rgba(255,255,255,.45); animation:rise-bubble linear infinite; }
+  @keyframes rise-bubble { to { transform:translateY(-115vh) translateX(30px); opacity:0; } }
+  .confetti { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:999; }
+  .big-text .guide-text { font-size:1.9rem; }
+  .big-text .hint { font-size:1.35rem; }
+  .big-text .btn { font-size:1.2rem; }
+  .big-text .lcard h3 { font-size:1.3rem; }
+  body.dark { background-color:#0b1020; background-image:none; --ink:#f1f5f9; --muted:#94a3b8; --card:rgba(30,41,59,.92); }
+  body.dark .lcard, body.dark .guide, body.dark .btn, body.dark .game-btn { background:#1e293b; color:#f1f5f9; border-color:#334155; }
+  body.dark .btn { box-shadow:0 4px 0 #0f172a; }
+  body.dark .pill { background:#1e293b; border-color:#334155; }
+  body.dark .stat, body.dark .feat, body.dark .step3 { background:rgba(30,41,59,.92); }
+  body.dark .field, body.dark .msg-in { background:#1e293b; color:#f1f5f9; border-color:#334155; }
+  body.dark .v-form { background:#0f172a; }
+  body.dark .slabel, body.dark .legend span { color:#f1f5f9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="nav">
+    <div class="brand"><span class="logo">📱</span><span data-i="brand"></span></div>
+    <div class="navr">
+      <button class="pill" id="langBtn"></button>
+      <button class="pill" id="themeBtn"></button>
+      <button class="pill" id="sizeBtn"></button>
+      <button class="pill" id="soundBtn"></button>
+      <button class="pill hidden" id="menuBtn"></button>
+      <button class="pill solid" id="navStart"></button>
+    </div>
+  </header>
+
+  <!-- Landing -->
+  <main id="landing">
+    <section class="hero">
+      <div>
+        <span class="tag" data-i="tag"></span>
+        <h1><span data-i="h1a"></span> <span class="grad" data-i="h1b"></span> <span data-i="h1c"></span></h1>
+        <p data-i="heroP"></p>
+        <div class="btnrow">
+          <button class="big" id="startBtn" data-i="startBtn"></button>
+          <button class="big alt" id="howBtn" data-i="howBtn"></button>
+        </div>
+      </div>
+      <div class="mock-wrap" id="mockWrap">
+        <div class="mock"><div class="mscreen">
+          <div class="mclock">10:30</div>
+          <div class="mi" data-start="call">📞</div><div class="mi" data-start="wamsg">💬</div><div class="mi" data-start="waphoto">📷</div>
+          <div class="mi" data-start="settings">⚙️</div><div class="mi" data-start="poff">🔌</div><div class="mi" data-start="contacts">👥</div>
+        </div></div>
+        <div class="float f1" data-start="basics" data-i="floatSound"></div>
+        <div class="float f2" data-start="sim" data-i="floatDone"></div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><b id="statLessons">0</b><span data-i="statLessons"></span></div>
+      <div class="stat"><b id="statGames">0</b><span data-i="statGames"></span></div>
+      <div class="stat"><b id="statDone">0</b><span data-i="statDone"></span></div>
+      <div class="stat"><b id="statStars">0</b><span data-i="statStars"></span></div>
+    </section>
+
+    <section class="sec"><h2 data-i="featTitle"></h2></section>
+    <section class="feats">
+      <div class="feat"><div class="fi">🗣️</div><h3 data-i="f1t"></h3><p data-i="f1p"></p></div>
+      <div class="feat"><div class="fi">📱</div><h3 data-i="f2t"></h3><p data-i="f2p"></p></div>
+      <div class="feat"><div class="fi">🔢</div><h3 data-i="f3t"></h3><p data-i="f3p"></p></div>
+      <div class="feat"><div class="fi">🎮</div><h3 data-i="f4t"></h3><p data-i="f4p"></p></div>
+      <div class="feat"><div class="fi">💾</div><h3 data-i="f5t"></h3><p data-i="f5p"></p></div>
+      <div class="feat"><div class="fi">🛡️</div><h3 data-i="f6t"></h3><p data-i="f6p"></p></div>
+    </section>
+
+    <section class="sec" id="lessons"><h2 data-i="lessonsTitle"></h2><p data-i="lessonsSub"></p></section>
+    <section class="cards" id="cards"></section>
+
+    <section class="sec" id="how"><h2 data-i="howTitle"></h2><p data-i="howSub"></p></section>
+    <section class="steps3">
+      <div class="step3"><div class="n">1</div><h3 data-i="h1t"></h3><p data-i="h1p"></p></div>
+      <div class="step3"><div class="n">2</div><h3 data-i="h2t"></h3><p data-i="h2p"></p></div>
+      <div class="step3"><div class="n">3</div><h3 data-i="h3t"></h3><p data-i="h3p"></p></div>
+    </section>
+
+    <section class="tips">
+      <h3 data-i="tipsTitle"></h3>
+      <ul><li data-i="tip1"></li></ul>
+      <ul><li data-i="tip2"></li></ul>
+      <ul><li data-i="tip3"></li></ul>
+      <ul><li data-i="tip4"></li></ul>
+    </section>
+
+    <footer class="foot"><span data-i="foot1"></span><br><span data-i="foot2"></span></footer>
+  </main>
+
+  <!-- Lesson stage -->
+  <section id="stage" class="stage hidden">
+    <div class="guide">
+      <div class="guide-head">
+        <span class="lesson-name" id="lessonName"></span>
+        <span class="step-chip" id="stepCount"></span>
+      </div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <div id="lessonBox">
+        <div class="guide-text" id="guideText"></div>
+        <div class="hint" id="hint"></div>
+        <div class="btns">
+          <button class="btn" id="backBtn"></button>
+          <button class="btn primary" id="listenBtn" data-i="listen"></button>
+          <button class="btn" id="repeatBtn" data-i="repeat"></button>
+          <button class="btn" id="restartBtn" data-i="restart"></button>
+        </div>
+      </div>
+      <div id="gameBox" class="hidden"></div>
+    </div>
+
+    <div class="phone-col">
+
+      <!-- Smartphone: VOL+ , VOL- , then POWER below both -->
+      <div class="phone" id="phone">
+        <button class="side s-up" data-id="volup"></button>
+        <button class="side s-down" data-id="voldown"></button>
+        <button class="side s-pow" data-id="power" data-hold></button>
+        <span class="slabel sl-up" data-i="volUpL"></span>
+        <span class="slabel sl-down" data-i="volDownL"></span>
+        <span class="slabel sl-pow" data-i="powL"></span>
+
+        <div class="screen" id="screen">
+
+          <div class="view v-off" data-view="off"><div data-i="offTxt"></div></div>
+
+          <div class="view v-lock" data-view="lock">
+            <div class="clock-big">10:30</div>
+            <div class="date-sm" data-i="dateTxt"></div>
+            <div class="swipe-up" data-id="unlock" data-swipe="up">
+              <span data-i="lockTxt"></span><small data-i="lockSub"></small>
+            </div>
+          </div>
+
+          <div class="view v-home" data-view="home">
+            <div class="clock-sm">10:30</div>
+            <div class="date-dark" data-i="dateTxt"></div>
+            <div class="apps">
+              <div class="app-wrap"><button class="app a-phone" data-id="appPhone">📞</button><span class="app-label" data-i="appPhone"></span></div>
+              <div class="app-wrap"><button class="app" style="background:#fff" data-id="appWA" data-wa></button><span class="app-label" data-i="appWA"></span></div>
+              <div class="app-wrap"><button class="app a-cam" data-id="decoy">📷</button><span class="app-label" data-i="appCam"></span></div>
+              <div class="app-wrap"><button class="app a-set" data-id="decoy">⚙️</button><span class="app-label" data-i="appSet"></span></div>
+              <div class="app-wrap"><button class="app a-web" data-id="decoy">🌐</button><span class="app-label" data-i="appWeb"></span></div>
+              <div class="app-wrap"><button class="app a-map" data-id="decoy">🗺️</button><span class="app-label" data-i="appMap"></span></div>
+            </div>
+          </div>
+
+          <div class="view v-phoneapp" data-view="phoneapp">
+            <div class="tabpanel" data-panel="dialer">
+              <div class="display" id="display"></div>
+              <div class="keypad" id="keypad"></div>
+              <button class="callbtn" data-id="callBtn">📞</button>
+            </div>
+            <div class="tabpanel" data-panel="recents">
+              <div class="head"><span data-i="recentsTitle"></span></div>
+              <div class="row"><div class="dp dp-family">👨‍👩‍👧</div><div><div class="name" data-i="granddaughter"></div><div class="num" data-i="call1"></div></div></div>
+              <div class="row"><div class="dp dp-nature">🌄</div><div><div class="name" data-i="son"></div><div class="num" data-i="call2"></div></div></div>
+            </div>
+            <div class="tabpanel" data-panel="contacts">
+              <div class="head"><span data-i="contactsTitle"></span><button class="roundbtn" data-id="addContact">+</button></div>
+              <div id="contactList">
+                <div class="row"><div class="dp dp-family">👨‍👩‍👧</div><div><div class="name" data-i="granddaughter"></div><div class="num">98765 43210</div></div></div>
+                <div class="row"><div class="dp dp-nature">🌄</div><div><div class="name" data-i="son"></div><div class="num">98765 11223</div></div></div>
+              </div>
+            </div>
+            <nav class="tabbar">
+              <button class="tab" data-id="tabDialer">⌨️<span data-i="tabDialer"></span></button>
+              <button class="tab" data-id="tabRecents">🕘<span data-i="tabRecents"></span></button>
+              <button class="tab" data-id="tabContacts">👥<span data-i="tabContacts"></span></button>
+            </nav>
+          </div>
+
+          <div class="view v-incoming" data-view="incoming">
+            <div class="avatar">🧒</div>
+            <div class="caller" data-i="granddaughter"></div>
+            <div class="call-status" data-i="incomingTxt"></div>
+            <div class="slider-track" data-id="answerBtn" data-swipe="right"><span class="slide-text" data-i="slideAccept"></span><div class="slide-knob">📞</div></div>
+            <button class="declinebtn" data-id="declineBtn">📵</button>
+          </div>
+
+          <div class="view v-call" data-view="call">
+            <div class="avatar">🧒</div>
+            <div class="caller" data-i="granddaughter"></div>
+            <div class="call-status" data-i="callingTxt"></div>
+            <div class="timer"></div>
+            <button class="endbtn" data-id="endBtn">📵</button>
+          </div>
+
+          <div class="view v-form" data-view="addContact">
+            <div class="head"><span data-i="newContact"></span></div>
+            <label class="lbl" data-i="nameLbl"></label>
+            <input class="field" id="inName" type="text" data-ph="namePh">
+            <label class="lbl" data-i="phoneLbl"></label>
+            <input class="field" id="inPhone" type="tel" maxlength="10" data-ph="phonePh">
+            <button class="savebtn" data-id="saveBtn" data-i="saveBtn"></button>
+          </div>
+
+          <div class="view v-wa" data-view="waList">
+            <div class="bar-top"><span class="who"><span class="wa-small" data-wa></span><span data-i="appWA"></span></span><button class="ic" data-id="decoy">⋮</button></div>
+            <button class="chat" data-id="chatGran">
+              <div class="dp dp-family">👨‍👩‍👧</div>
+              <div><div class="nm" data-i="granddaughter"></div><div class="lm" data-i="lastPhoto"></div></div>
+            </button>
+            <button class="chat" data-id="decoy">
+              <div class="dp dp-sea">🌊</div>
+              <div><div class="nm" data-i="son"></div><div class="lm" data-i="lastSon"></div></div>
+            </button>
+            <button class="chat" data-id="decoy">
+              <div class="dp dp-tree">🌳</div>
+              <div><div class="nm" data-i="friend"></div><div class="lm" data-i="lastFriend"></div></div>
+            </button>
+          </div>
+
+          <div class="view v-wachat" data-view="waChat">
+            <div class="bar-top">
+              <span class="who"><span>←</span><span class="dp dp-family">👨‍👩‍👧</span><span data-i="granddaughter"></span></span>
+              <span><button class="ic" data-id="waVoice">📞</button><button class="ic" data-id="waVideo">📹</button></span>
+            </div>
+            <div class="chatbox" id="chatBox">
+              <div class="bub" data-i="granMsg"></div>
+              <button class="photo-bub" data-id="photoMsg">
+                <div class="photo-thumb">🌅</div>
+                <div class="photo-cap" data-i="photoCap"></div>
+              </button>
+              <div class="bub me" data-i="replyMsg"></div>
+            </div>
+            <div class="composer">
+              <input class="msg-in" id="msgIn" data-id="msgIn" type="text" data-ph="typePh">
+              <button class="send" data-id="sendMsg">➤</button>
+            </div>
+          </div>
+
+          <div class="view v-waincoming" data-view="waIncoming">
+            <div class="avatar">🧒</div>
+            <div class="caller" data-i="granddaughter"></div>
+            <div class="call-status" data-i="waIncTxt"></div>
+            <div class="slider-track" data-id="answerWA" data-swipe="right"><span class="slide-text" data-i="slideWA"></span><div class="slide-knob">📹</div></div>
+            <button class="declinebtn" data-id="declineWA">📵</button>
+          </div>
+
+          <div class="view v-wacall" data-view="waCall">
+            <div class="avatar">🧒</div>
+            <div class="caller" data-i="granddaughter"></div>
+            <div class="call-status" data-i="waCallTxt"></div>
+            <div class="timer"></div>
+            <button class="endbtn" data-id="waEnd">📵</button>
+          </div>
+
+          <div class="view v-wavideo" data-view="waVideo">
+            <div class="avatar">🧒</div>
+            <div class="caller" data-i="granddaughter"></div>
+            <div class="call-status" data-i="waVideoTxt"></div>
+            <div class="timer"></div>
+            <button class="endbtn" data-id="vEnd">📵</button>
+          </div>
+
+          <div class="view v-photo" data-view="photo">
+            <div class="photo-top"><span data-i="photoCap"></span><button class="close" data-id="photoBack">✕</button></div>
+            <div class="photo-full">🌅</div>
+          </div>
+
+          <div class="view v-poweroff" data-view="poweroff">
+            <div data-i="poweroffTxt"></div>
+            <button class="bigbtn" data-id="pRestart" data-i="pRestart"></button>
+            <div class="slidebar" data-id="powerSlide" data-swipe="right" data-i="slideOff"></div>
+            <button class="bigbtn danger" data-id="pEmerg" data-i="pEmerg"></button>
+          </div>
+
+          <div class="view v-restart" data-view="restarting">
+            <div class="spin">🔄</div>
+            <div data-i="restartingTxt"></div>
+            <button class="bigbtn" data-id="restartDone" data-i="restartDone"></button>
+          </div>
+
+          <div class="view v-emerg" data-view="emerg">
+            <div style="font-size:3rem">🆘</div>
+            <div data-i="emergTxt"></div>
+            <button class="bigbtn" data-id="emergClose" data-i="emergClose"></button>
+          </div>
+
+          <div class="view v-back" data-view="back">
+            <div data-i="backTxt"></div>
+            <button class="bigbtn" data-id="backCover" data-i="coverBtn"></button>
+          </div>
+
+          <div class="view v-backopen" data-view="backOpen">
+            <div data-i="openTxt"></div>
+            <button class="bigbtn" data-id="rotateBtn" data-i="rotateBtn"></button>
+            <button class="bigbtn" data-id="coverClose" data-i="coverClose"></button>
+          </div>
+
+          <div class="view v-side" data-view="side">
+            <div class="sidebox"><button class="simhole" data-id="simHole" aria-label="hole"></button></div>
+            <div data-i="sideTxt"></div>
+          </div>
+
+          <div class="view v-tray" data-view="trayOut">
+            <div data-i="trayTxt"></div>
+            <button class="simcard" data-id="simCard" data-i="simCardTxt"></button>
+            <button class="bigbtn" data-id="trayIn" data-i="trayIn"></button>
+          </div>
+
+          <div class="view v-taken" data-view="simTaken">
+            <div data-i="takenTxt"></div>
+            <button class="simcard" data-id="cardBack" data-i="cardBackTxt"></button>
+          </div>
+
+          <div class="statusbar" data-id="panel" data-swipe="down"><span>10:30</span><span>📶 🔋</span></div>
+
+          <div class="qpanel" id="qpanel">
+            <div class="tiles">
+              <button class="tile" data-id="sound" id="t-sound"><span class="ico">🔔</span><span data-i="qSound"></span></button>
+              <button class="tile" data-id="mdata" id="t-mdata"><span class="ico">📶</span><span data-i="qData"></span></button>
+              <button class="tile" data-id="torch" id="t-torch"><span class="ico">🔦</span><span data-i="qTorch"></span></button>
+              <button class="tile" data-id="dark" id="t-dark"><span class="ico">🌙</span><span data-i="qDark"></span></button>
+            </div>
+            <div class="qrow"><span data-i="qBright"></span><input type="range" id="brightRange" min="0" max="100" value="80"></div>
+            <div class="pullup" data-id="closePanel" data-swipe="up" data-i="qClose"></div>
+          </div>
+
+          <div class="volpanel" id="volpanel">
+            <div class="vdots">•••</div>
+            <div class="vbar"><div class="vfill" id="volFill"></div></div>
+            <div class="vicon">🔊</div>
+          </div>
+
+          <div class="toast" id="toast"></div>
+        </div>
+      </div>
+
+      <!-- Keypad phone: red handset key (bottom right) is the on/off key -->
+      <div class="kphone hidden" id="kphone">
+        <div class="kscreen off" id="kScreen"></div>
+        <div class="kkeys" id="kkeys"></div>
+        <div class="kbot">
+          <button class="kcall" data-id="kCall">📞</button>
+          <button class="kpow" data-id="kPower" data-hold>📵</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span data-i="legendUp"></span>
+        <span data-i="legendDown"></span>
+        <span data-i="legendPower"></span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const x = (ta, en) => ({ ta, en });
+  let lang = "ta";
+  const tx = o => (o && typeof o === "object") ? o[lang] : (o ?? "");
+  const T = o => typeof o === "string" ? o : tx(o);
+  const screenEl = $("screen"), phoneEl = $("phone");
+  const PHONE_TABS = { dialer:"tabDialer", recents:"tabRecents", contacts:"tabContacts" };
+  const TAB_OF = { tabDialer:"dialer", tabRecents:"recents", tabContacts:"contacts" };
+  const WA_ICON = `<svg class="wa-ic" viewBox="0 0 32 32"><path fill="#25D366" d="M16 2C8.3 2 2 8.2 2 15.8c0 2.5.7 4.9 2 7L2 30l7.4-2c2 1.1 4.3 1.7 6.6 1.7 7.7 0 14-6.2 14-13.9S23.7 2 16 2z"/><path fill="#fff" d="M23.2 19.4c-.4-.2-2.3-1.1-2.7-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.2 0-.5 0-.7 0-.2-.9-2.2-1.2-3-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6 3.7 1.5 3.7 1 4.4.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5z"/></svg>`;
+
+  // ---------- Saved progress ----------
+  function getProgress() {
+    try { return Object.assign({ stars:{}, sound:true, lang:"ta" }, JSON.parse(localStorage.getItem("nspb") || "{}")); }
+    catch (e) { return { stars:{}, sound:true, lang:"ta" }; }
+  }
+  function saveProgress(p) { try { localStorage.setItem("nspb", JSON.stringify(p)); } catch (e) {} }
+  let progress = getProgress();
+  lang = progress.lang || "ta";
+
+  // ---------- UI text (every string in both languages) ----------
+  const UI = {
+    brand: x("நம்ம ஸ்மார்ட்போன் பள்ளி", "Smartphone School"),
+    langBtn: x("English", "தமிழ்"),
+    themeTxt: x("இருள்", "Dark"),
+    sizeTxt: x("எழுத்து", "Text size"),
+    homeBtn: x("🏠 முகப்பு", "🏠 Home"),
+    lessonsBtn: x("பாடங்கள்", "Lessons"),
+    sound: x("🔊 ஒலி", "🔊 Sound"),
+    soundOff: x("🔇 ஒலி இல்லை", "🔇 Muted"),
+    back: x("← பின்செல்", "← Back"),
+    tag: x("முதியோருக்கான எளிய தொலைபேசிப் பயிற்சி", "Easy phone practice for seniors"),
+    h1a: x("கைப்பேசியை", "Learn your"),
+    h1b: x("பயமின்றி", "phone"),
+    h1c: x("கற்றுக்கொள்ளுங்கள்", "without fear"),
+    heroP: x("உண்மையான தொலைபேசி போலவே ஒரு திரையில் பயிற்சி செய்யலாம். ஒவ்வொரு படியிலும் குரல் வழிகாட்டும்.", "Practise on a screen that works like a real phone. A voice guides every step."),
+    startBtn: x("▶ பாடங்களைத் தொடங்குங்கள்", "▶ Start lessons"),
+    howBtn: x("எப்படிப் பயன்படுத்துவது?", "How do I use it?"),
+    floatSound: x("🔊 சத்தம் பயிற்சி", "🔊 Sound practice"),
+    floatDone: x("🪪 சிம் மாற்றுவது", "🪪 Change SIM"),
+    statLessons: x("பாடங்கள்", "Lessons"),
+    statGames: x("சிறு விளையாட்டுகள்", "Mini games"),
+    statDone: x("முடித்த பாடங்கள்", "Lessons done"),
+    statStars: x("சேர்த்த நட்சத்திரங்கள்", "Stars earned"),
+    featTitle: x("என்ன கற்றுக்கொள்வீர்கள்?", "What you will learn"),
+    f1t: x("தமிழ் & English குரல் வழிகாட்டி", "Voice guide in Tamil & English"),
+    f1p: x("ஒவ்வொரு படியையும் கேட்கலாம். மீண்டும் கேட்க பொத்தான் உண்டு.", "Hear every step. A repeat button is always there."),
+    f2t: x("உண்மையான போன் போலவே", "Works like a real phone"),
+    f2p: x("பொத்தான்கள், திரை, அழைப்பு, வாட்ஸ்அப் எல்லாம் பயிற்சித் திரையில் உள்ளன.", "Buttons, screens, calls and WhatsApp are all in the practice screen."),
+    f3t: x("எண் அழுத்தும் ஒலி", "Dial tones"),
+    f3p: x("எண்ணை அழுத்தும்போது தொலைபேசி போல ஒலி கேட்கும்.", "Hear a phone-like tone when you press a number."),
+    f4t: x("செயல்பாட்டு விளையாட்டு", "Action mini games"),
+    f4p: x("பெயரிடப்பட்ட பொத்தானைத் தொடுங்கள் அல்லது பிடியுங்கள்.", "Touch or hold the button that is named."),
+    f5t: x("முன்னேற்றம் சேமிக்கப்படும்", "Progress is saved"),
+    f5p: x("நீங்கள் முடித்த பாடங்களும் நட்சத்திரங்களும் இந்த உலாவியில் சேமிக்கப்படும்.", "Lessons and stars you finish are saved in this browser."),
+    f6t: x("பாதுகாப்பான பயிற்சி", "Safe practice"),
+    f6p: x("இது பயிற்சி மட்டுமே. உண்மையான பணப் பரிவர்த்தனை எதுவும் இல்லை.", "This is only practice. No real payments happen here."),
+    lessonsTitle: x("பாடங்கள்", "Lessons"),
+    lessonsSub: x("ஒரு பாடத்தைத் தேர்ந்தெடுத்துத் தொடங்குங்கள்.", "Pick a lesson to start."),
+    howTitle: x("எப்படிப் பயன்படுத்துவது?", "How to use it"),
+    howSub: x("மூன்று எளிய படிகள்.", "Three simple steps."),
+    h1t: x("பாடத்தைத் தேர்வு செய்யுங்கள்", "Choose a lesson"),
+    h1p: x("மேலே உள்ள பாடங்களில் ஒன்றைத் தொடுங்கள்.", "Touch one of the lessons above."),
+    h2t: x("திரையில் பயிற்சி செய்யுங்கள்", "Practise on the screen"),
+    h2p: x("குரல் சொல்வதைக் கேட்டு, சொல்லப்பட்ட பொத்தானை அழுத்துங்கள்.", "Listen to the voice and press the button it names."),
+    h3t: x("விளையாடி மகிழுங்கள்", "Play and enjoy"),
+    h3p: x("பாடம் முடிந்ததும் சிறு விளையாட்டில் கற்றதைச் சோதியுங்கள்.", "When a lesson ends, test what you learned in the mini game."),
+    tipsTitle: x("உதவுபவர்களுக்கான குறிப்புகள்", "Tips for helpers"),
+    tip1: x("✔ தினமும் 10 நிமிடங்கள் மட்டும் பயிற்சி செய்யுங்கள்.", "✔ Practise for just 10 minutes a day."),
+    tip2: x("✔ முதலில் ஒரு பாடத்தை முழுமையாக முடியுங்கள்.", "✔ Finish one lesson fully before starting the next."),
+    tip3: x("✔ தவறு செய்தால் பயப்பட வேண்டாம். மீண்டும் முயலலாம்.", "✔ Mistakes are fine. Just try again."),
+    tip4: x("✔ உங்கள் சொந்த கைப்பேசியிலும் அதே பொத்தான்களைத் தேடிப் பாருங்கள்.", "✔ Look for the same buttons on your own phone."),
+    foot1: x("நம்ம ஸ்மார்ட்போன் பள்ளி · முதியோருக்கான கற்றல் முன்மாதிரி", "Smartphone School · A learning prototype for seniors"),
+    foot2: x("உண்மையான பணப் பரிவர்த்தனை அல்லது தனிப்பட்ட தகவல் எதுவும் இங்கு பயன்படுத்தப்படுவதில்லை.", "No real payments or personal information are used here."),
+    listen: x("🔊 மீண்டும் கேள்", "🔊 Listen again"),
+    repeat: x("🔁 மீண்டும்", "🔁 Repeat"),
+    restart: x("↺ முதலிலிருந்து", "↺ Start over"),
+    stepLabel: x("படி", "Step"),
+    game: x("சிறு விளையாட்டு", "Mini game"),
+    legendUp: x("+ சத்தம் கூட்டு (மேல்)", "+ Volume up (top)"),
+    legendDown: x("− சத்தம் குறை (நடு)", "− Volume down (middle)"),
+    legendPower: x("⏻ பவர் (கீழ்)", "⏻ Power (bottom)"),
+    volUpL: x("சத்தம் +", "VOL +"),
+    volDownL: x("சத்தம் −", "VOL −"),
+    powL: x("பவர்", "POWER"),
+    dateTxt: x("வெள்ளி, டிசம்பர் 25", "Friday, December 25"),
+    offTxt: x("வலப்பக்கம் கீழே உள்ள POWER பொத்தானை (சத்தம் பொத்தான்களுக்குக் கீழே) ஒரு முறை விரைவாக அழுத்துங்கள்.", "Quickly press the POWER button on the right side, below the two volume buttons."),
+    lockTxt: x("🔓 மேலே இழுக்கவும் ↑", "🔓 Swipe up ↑"),
+    lockSub: x("விரலால் கீழிருந்து மேல் நோக்கி இழுங்கள்", "Drag your finger from the bottom upwards"),
+    appPhone: x("தொலைபேசி", "Phone"),
+    appWA: x("வாட்ஸ்அப்", "WhatsApp"),
+    appCam: x("கேமரா", "Camera"),
+    appSet: x("அமைப்புகள்", "Settings"),
+    appWeb: x("இணையம்", "Internet"),
+    appMap: x("வரைபடம்", "Maps"),
+    recentsTitle: x("அழைப்புகள்", "Calls"),
+    contactsTitle: x("தொடர்புகள்", "Contacts"),
+    granddaughter: x("பேத்தி", "Granddaughter"),
+    son: x("மகன்", "Son"),
+    friend: x("தோழி", "Friend"),
+    call1: x("நேற்று, இரவு 7:30", "Yesterday, 7:30 PM"),
+    call2: x("நேற்று, காலை 9:10", "Yesterday, 9:10 AM"),
+    tabDialer: x("எண்கள்", "Keypad"),
+    tabRecents: x("அழைப்புகள்", "Calls"),
+    tabContacts: x("தொடர்புகள்", "Contacts"),
+    incomingTxt: x("உள்வரும் அழைப்பு...", "Incoming call..."),
+    slideAccept: x("ஏற்க வலப்பக்கம் இழுங்கள் ➜", "Slide right to accept ➜"),
+    callingTxt: x("அழைப்பு நடக்கிறது...", "Call in progress..."),
+    waIncTxt: x("வாட்ஸ்அப் வீடியோ அழைப்பு வருகிறது...", "WhatsApp video call coming in..."),
+    slideWA: x("ஏற்க வலப்பக்கம் இழுங்கள் ➜", "Slide right to answer ➜"),
+    waCallTxt: x("வாட்ஸ்அப் குரல் அழைப்பு நடக்கிறது...", "WhatsApp voice call in progress..."),
+    waVideoTxt: x("வாட்ஸ்அப் வீடியோ அழைப்பு நடக்கிறது...", "WhatsApp video call in progress..."),
+    newContact: x("புதிய தொடர்பு", "New contact"),
+    nameLbl: x("பெயர்", "Name"),
+    phoneLbl: x("தொலைபேசி எண் (10 இலக்கம்)", "Phone number (10 digits)"),
+    namePh: x("உதாரணம்: பேத்தி", "Example: Granddaughter"),
+    phonePh: x("98765 43210", "98765 43210"),
+    saveBtn: x("💾 சேமி", "💾 Save"),
+    lastPhoto: x("📷 புகைப்படம்", "📷 Photo"),
+    lastSon: x("நாளை வருகிறேன்", "I'll come tomorrow"),
+    lastFriend: x("நாளை சந்திப்போமா?", "Meet tomorrow?"),
+    granMsg: x("தாத்தா, இந்தப் படத்தைப் பாருங்கள்! 😊", "Grandpa, look at this picture! 😊"),
+    photoCap: x("பேத்தி அனுப்பிய படம்", "Picture sent by granddaughter"),
+    replyMsg: x("அருமை! பார்த்தேன் 👍", "Lovely! Seen it 👍"),
+    typePh: x("செய்தி எழுதுங்கள்...", "Type a message..."),
+    seen: x("பார்க்கப்பட்டது", "Seen"),
+    qSound: x("ஒலி", "Sound"),
+    qData: x("மொபைல் டேட்டா", "Mobile data"),
+    qTorch: x("டார்ச்", "Torch"),
+    qDark: x("இருண்ட பயன்முறை", "Dark mode"),
+    qBright: x("☀️ பிரகாசம்", "☀️ Brightness"),
+    qClose: x("↑ மேலே இழுத்து மூடுங்கள்", "↑ Swipe up to close"),
+    poweroffTxt: x("மூன்று தேர்வுகள் வந்துள்ளன: மறுதொடக்கம், அணை, அவசர உதவி.", "Three choices appear: Restart, Power off, Emergency."),
+    pRestart: x("🔄 மறுதொடக்கம்", "🔄 Restart"),
+    pEmerg: x("🆘 அவசர உதவி", "🆘 Emergency"),
+    slideOff: x("அணை → வலப்பக்கம் இழுங்கள்", "Power off → slide right"),
+    restartingTxt: x("போன் மறுதொடக்கம் ஆகிறது... மறுதொடக்கம் என்றால் போன் தானாக அணைந்து மீண்டும் இயங்கும்.", "The phone is restarting... Restart switches it off and on by itself."),
+    restartDone: x("▶ தொடரவும்", "▶ Continue"),
+    emergTxt: x("இது உண்மையான ஆபத்தின்போது மட்டும் பயன்படுத்தும் திரை. அவசர உதவி எண்ணை அழைக்கும்.", "This is only for real danger. It calls emergency help."),
+    emergClose: x("✕ மூடு", "✕ Close"),
+    backTxt: x("போனின் பின்புறம். பின் கவரைத் தொடுங்கள்.", "Back of the phone. Touch the back cover."),
+    coverBtn: x("🔧 பின் கவரை எடு", "🔧 Remove the back cover"),
+    openTxt: x("கவர் நீக்கப்பட்டது. போனை சுழற்ற வேண்டும்.", "The cover is off. Now turn the phone."),
+    rotateBtn: x("🔄 போனை சுழற்று (இடப்பக்கம் பார்க்க)", "🔄 Turn the phone (to see the left side)"),
+    coverClose: x("🔒 கவரை மூடு", "🔒 Put the cover back"),
+    sideTxt: x("போனின் இடப்பக்கம். இங்கே சிறிய துளை உள்ளது.", "The left side of the phone. There is a small hole here."),
+    trayTxt: x("சிம் டிரே வெளியே வந்தது.", "The SIM tray has come out."),
+    simCardTxt: x("💳 சிம் கார்டு", "💳 SIM card"),
+    trayIn: x("⬅ டிரேயை உள்ளே தள்ளு", "⬅ Push the tray in"),
+    takenTxt: x("சிம் கார்டு உங்கள் கையில் உள்ளது.", "The SIM card is in your hand."),
+    cardBackTxt: x("💳 டிரேயில் வையுங்கள்", "💳 Place it in the tray"),
+    ready: x("தயார்", "Ready"),
+    offK: x("அணைந்துள்ளது", "Switched off"),
+    done: x("முடிந்தது", "Done"),
+    steps: x("படிகள்", "steps"),
+    noStars: x("⭐ இன்னும் இல்லை", "⭐ Not yet"),
+    gameTouch: x("இந்தப் பொத்தானைத் தொடுங்கள்:", "Touch this button:"),
+    gameHold: x("இந்தப் பொத்தானைச் சில வினாடிகள் பிடியுங்கள்:", "Press and hold this button:"),
+    gameRight: x("சரி! 👏", "Correct! 👏"),
+    gameTry: x("பரவாயில்லை, சரியான பொத்தானைத் தேடுங்கள்.", "No worries, find the right button."),
+    gameDone: x("விளையாட்டு முடிந்தது!", "Game finished!"),
+    praiseAll: x("அருமை! ஒரு தவறும் இல்லாமல் செய்தீர்கள்.", "Excellent! You did it without a mistake."),
+    praiseSome: x("நன்று! மீண்டும் பயிற்சி செய்தால் இன்னும் நன்றாகச் செய்வீர்கள்.", "Well done! Practise again and you will do even better."),
+    nextLesson: x("அடுத்த பாடம் →", "Next lesson →"),
+    replayLesson: x("↺ மீண்டும் இந்தப் பாடம்", "↺ Replay this lesson"),
+    toHome: x("🏠 முகப்புப் பக்கம்", "🏠 Home page"),
+    backLessons: x("📚 பாடங்களுக்குத் திரும்பு", "📚 Back to lessons"),
+    wrongBtn: x("தவறான பொத்தான். மஞ்சள் ஒளி வீசும் பொத்தானைத் தொடுங்கள்.", "Wrong button. Touch the one with the yellow glow."),
+    holdMsg: x("பொத்தானைச் சில வினாடிகள் அழுத்திப் பிடியுங்கள்.", "Press and hold the button for a few seconds."),
+    swipeMsg: x("விரலால் இழுக்க வேண்டும். தொடுவது போதாது.", "Drag with your finger. Tapping is not enough."),
+    digitsFull: x("10 இலக்கங்கள் போதும். இப்போது பச்சை 📞 பொத்தானைத் தொடுங்கள்.", "10 digits is enough. Now touch the green 📞 button."),
+    typeFirst: x("முதலில் ஒரு செய்தி எழுதுங்கள்.", "Type a message first."),
+    toastDecline: x("அழைப்பை நிராகரித்தீர்கள். அதுவும் சரியே!", "You declined the call. That is also right!"),
+    toastAccept: x("அழைப்பை ஏற்றீர்கள்.", "You accepted the call."),
+    toastWAAns: x("வீடியோ அழைப்பை ஏற்றீர்கள்.", "You answered the video call."),
+    toastSaved: x("தொடர்பு சேமிக்கப்பட்டது.", "Contact saved."),
+    toastSent: x("செய்தி அனுப்பப்பட்டது.", "Message sent."),
+    needDigits: { ta: n => `10 இலக்கங்கள் வேண்டும். இப்போது ${n} மட்டுமே உள்ளன.`, en: n => `You need 10 digits. Right now there are only ${n}.` },
+    needName: x("பெயரை எழுதுங்கள். குறைந்தது 2 எழுத்துகள் வேண்டும்.", "Type a name. It needs at least 2 letters."),
+    needPhone: { ta: n => `தொலைபேசி எண்ணில் 10 இலக்கங்கள் வேண்டும். இப்போது ${n} மட்டுமே உள்ளன.`, en: n => `The phone number needs 10 digits. Right now there are only ${n}.` }
+  };
+  function U(k, ...a) {
+    const v = UI[k][lang];
+    return typeof v === "function" ? v(...a) : v;
+  }
+
+  // ---------- Lessons ----------
+  // device "smart" or "basic". Step fields: view, target (data-id), hold (press and hold),
+  // text, hint, typing, check, act, valid, branch, info, next, k (keypad state), id.
+  const MODULES = {
+    basics: {
+      icon:"🔋", device:"smart",
+      title:x("ஸ்மார்ட்போனை இயக்குவோம்","Turn on your smartphone"),
+      desc:x("இயக்குதல், திறத்தல், சத்தம் கூட்டுதல்","Switch on, unlock and adjust the volume"),
+      steps:[
+        { view:"off", target:"power",
+          text:x("வலப்பக்கம் உள்ள POWER பொத்தானை ஒரு முறை விரைவாக அழுத்துங்கள். இது சத்தம் பொத்தான்களுக்குக் கீழே உள்ளது. திரை ஒளிரும்.","On the right side, press the POWER button once quickly. It is below the two volume buttons. The screen will light up."),
+          hint:x("POWER பொத்தானை ஒரு முறை அழுத்துங்கள்.","Press POWER once.") },
+        { view:"lock", target:"unlock",
+          text:x("திரையைத் திறக்க, விரலை கீழிருந்து மேல் நோக்கி இழுங்கள்.","To unlock, drag your finger up from the bottom."),
+          hint:x("தொடுவது போதாது. ↑ மேலே இழுக்க வேண்டும்.","Tapping is not enough. Drag up ↑.") },
+        { view:"home", target:"volup", act:()=>changeVol(10),
+          text:x("சத்தத்தைக் கூட்ட, மேலே உள்ள சத்தம் + பொத்தானை அழுத்துங்கள்.","To make the sound louder, press the VOL + button at the top."),
+          hint:x("மேல் பொத்தான் (+).","Top button (+).") },
+        { view:"home", target:"voldown", act:()=>changeVol(-10),
+          text:x("சத்தத்தைக் குறைக்க, அதற்குக் கீழே உள்ள சத்தம் − பொத்தானை அழுத்துங்கள்.","To make the sound quieter, press the VOL − button below it."),
+          hint:x("நடு பொத்தான் (−).","Middle button (−).") },
+        { view:"home", target:"appPhone",
+          text:x("முகப்புத் திரையில் உள்ள பச்சை 📞 தொலைபேசி சின்னத்தைத் தொடுங்கள்.","Touch the green 📞 Phone icon on the home screen."),
+          hint:x("பச்சை 📞 சின்னம்.","Green 📞 icon.") }
+      ],
+      game:{ rounds:4, pool:[
+        {icon:"🔊", t:x("சத்தம் கூட்டு","Volume up")},
+        {icon:"🔉", t:x("சத்தம் குறை","Volume down")},
+        {icon:"🔓", t:x("திறக்க","Unlock")},
+        {icon:"📞", t:x("தொலைபேசி","Phone")},
+        {icon:"💬", t:x("வாட்ஸ்அப்","WhatsApp")},
+        {icon:"🔇", t:x("ஒலி இல்லை","Mute")}
+      ]}
+    },
+    poff: {
+      icon:"🔌", device:"smart",
+      title:x("ஸ்மார்ட்போனை அணைப்பது","Switch a smartphone off"),
+      desc:x("POWER நீண்ட நேரம் அழுத்தி: மறுதொடக்கம், அணை, அவசர உதவி","Hold POWER: Restart, Power off or Emergency"),
+      steps:[
+        { view:"home", target:"power", hold:true,
+          text:x("வலப்பக்கம் உள்ள POWER பொத்தானைச் சில வினாடிகள் அழுத்திப் பிடியுங்கள்.","Press and hold the POWER button on the right side for a few seconds."),
+          hint:x("POWER பொத்தானைப் பிடியுங்கள்.","Press and hold POWER.") },
+        { view:"poweroff", target:"pRestart",
+          text:x("மூன்று தேர்வுகள் வருகின்றன. முதலாவது 🔄 மறுதொடக்கம். இதைத் தொடுங்கள், அது என்ன செய்கிறது என்று பார்ப்போம்.","Three choices come up. The first is 🔄 Restart. Touch it to see what it does."),
+          hint:x("🔄 மறுதொடக்கம் பொத்தான்.","🔄 Restart button.") },
+        { view:"restarting", target:"restartDone",
+          text:x("மறுதொடக்கம் போனை தானாக அணைத்து மீண்டும் இயக்கும். போன் இயங்கியதும் ▶ தொடரவும் என்பதைத் தொடுங்கள்.","Restart switches the phone off and on by itself. When it is back, touch ▶ Continue."),
+          hint:x("▶ தொடரவும் பொத்தான்.","▶ Continue button.") },
+        { view:"poweroff", target:"pEmerg",
+          text:x("இரண்டாவது 🆘 அவசர உதவி. இதை உண்மையான ஆபத்தில் மட்டும் பயன்படுத்துங்கள். இதைத் தொடுங்கள்.","The next is 🆘 Emergency. Use it only in real danger. Touch it."),
+          hint:x("🆘 அவசர உதவி பொத்தான்.","🆘 Emergency button.") },
+        { view:"emerg", target:"emergClose",
+          text:x("இது அவசர உதவி திரை. இப்போது பயிற்சிக்காக ✕ மூடு என்பதைத் தொடுங்கள்.","This is the emergency screen. For practice, touch ✕ Close."),
+          hint:x("✕ மூடு பொத்தான்.","✕ Close button.") },
+        { view:"poweroff", target:"powerSlide",
+          text:x("இப்போது அணைக்க, 'அணை' பட்டையை வலப்பக்கம் இழுங்கள்.","Now switch off. Drag the 'Power off' bar to the right."),
+          hint:x("விரலால் வலப்பக்கம் இழுங்கள்.","Drag it right with your finger.") },
+        { view:"off", target:"power", next:"END",
+          text:x("போன் அணைந்துவிட்டது. மீண்டும் இயக்க POWER பொத்தானை ஒரு முறை விரைவாக அழுத்துங்கள்.","The phone is off. To switch it on again, press POWER once quickly."),
+          hint:x("POWER பொத்தானை ஒரு முறை அழுத்துங்கள்.","Press POWER once.") }
+      ],
+      game:{ rounds:4, pool:[
+        {icon:"🔌", t:x("POWER (பிடி)","POWER (hold)"), hold:true},
+        {icon:"🔄", t:x("மறுதொடக்கம்","Restart")},
+        {icon:"🆘", t:x("அவசர உதவி","Emergency")},
+        {icon:"🔦", t:x("டார்ச்","Torch")},
+        {icon:"🌙", t:x("இருண்ட பயன்முறை","Dark mode")},
+        {icon:"☀️", t:x("பிரகாசம்","Brightness")}
+      ]}
+    },
+    call: {
+      icon:"📞", device:"smart",
+      title:x("அழைப்பது எப்படி?","How to make and answer calls"),
+      desc:x("அழைப்பது, அழைப்பை ஏற்பது, நிராகரிப்பது","Make a call, answer it or decline it"),
+      steps:[
+        { view:"home", target:"appPhone",
+          text:x("முகப்புத் திரையில் உள்ள பச்சை 📞 சின்னத்தைத் தொடுங்கள்.","Touch the green 📞 icon on the home screen."),
+          hint:x("பச்சை 📞 சின்னம்.","Green 📞 icon.") },
+        { view:"dialer", target:"callBtn", typing:true,
+          text:x("10 இலக்க எண்ணை எழுதுங்கள். ஒவ்வொரு எண்ணை அழுத்தும்போதும் தொலைபேசி போல ஒலி கேட்கும். பிறகு பச்சை 📞 பொத்தானைத் தொடுங்கள்.","Type a 10-digit number. Each press makes a phone-like tone. Then touch the green 📞 button."),
+          hint:x("முதலில் 10 இலக்கங்கள். பிறகு பச்சை 📞 பொத்தான்.","First 10 digits. Then the green 📞 button."),
+          check:()=> typed.length === 10 ? null : U("needDigits", typed.length) },
+        { view:"call", target:"endBtn",
+          text:x("அழைப்பு இணைந்தது. பேசி முடித்ததும் சிவப்பு 📵 பொத்தானை அழுத்துங்கள்.","The call connected. When you finish talking, press the red 📵 button."),
+          hint:x("சிவப்பு 📵 பொத்தான் அழைப்பை முடிக்கும்.","The red 📵 button ends the call.") },
+        { id:"incoming", view:"incoming", target:"answerBtn",
+          branch:{ answerBtn:"talk", declineBtn:"END" },
+          info:{ answerBtn:x("அழைப்பை ஏற்றீர்கள்.","You accepted the call."), declineBtn:x("அழைப்பை நிராகரித்தீர்கள். அதுவும் சரியே!","You declined the call. That is also right!") },
+          text:x("இப்போது ஒருவர் அழைக்கிறார். ஏற்கலாம், அல்லது வேண்டாம் என்று நிராகரிக்கலாம். இரண்டுமே சரியான தேர்வுதான்.","Someone is calling. You can accept, or decline. Both choices are correct."),
+          hint:x("ஏற்க: பச்சை 📞 பொத்தானை வலப்பக்கம் இழுங்கள். வேண்டாம்: சிவப்பு 📵 பொத்தானைத் தொடுங்கள்.","Accept: slide the green 📞 button right. Decline: touch the red 📵 button.") },
+        { id:"talk", view:"call", target:"endBtn", next:"END",
+          text:x("அழைப்பில் பேசுகிறீர்கள். முடிந்ததும் சிவப்பு 📵 பொத்தானை அழுத்துங்கள்.","You are on the call. When finished, press the red 📵 button."),
+          hint:x("சிவப்பு 📵 பொத்தான்.","Red 📵 button.") }
+      ],
+      game:{ rounds:4, pool:[
+        {icon:"📞", t:x("அழைப்பு","Call")},
+        {icon:"📵", t:x("அழைப்பை முடி","End call")},
+        {icon:"⌨️", t:x("எண்கள்","Keypad")},
+        {icon:"👥", t:x("தொடர்புகள்","Contacts")},
+        {icon:"🕘", t:x("அழைப்புகள்","Recents")},
+        {icon:"🔇", t:x("ஒலி இல்லை","Mute")}
+      ]}
+    },
+    contacts: {
+      icon:"👥", device:"smart",
+      title:x("புதிய தொடர்பை சேமிப்பது","Save a new contact"),
+      desc:x("குடும்ப உறுப்பினரின் பெயரும் எண்ணும் சேமித்தல்","Save a family member's name and number"),
+      steps:[
+        { view:"home", target:"appPhone",
+          text:x("தொலைபேசி செயலியைத் தொடுங்கள். உள்ளே கீழே மூன்று தாவல்கள் உள்ளன.","Touch the Phone app. Inside, there are three tabs at the bottom."),
+          hint:x("பச்சை 📞 சின்னம்.","Green 📞 icon.") },
+        { view:"dialer", target:"tabContacts",
+          text:x("கீழே வலப்பக்கம் உள்ள 👥 தொடர்புகள் தாவலைத் தொடுங்கள்.","Touch the 👥 Contacts tab at the bottom right."),
+          hint:x("கீழ்ப்பட்டையில் வலப்பக்கம் 👥.","Bottom bar, right side 👥.") },
+        { view:"contacts", target:"addContact",
+          text:x("புதிய தொடர்பைச் சேர்க்க, மேலே வலப்பக்கம் உள்ள + பொத்தானைத் தொடுங்கள்.","To add a new contact, touch the + button at the top right."),
+          hint:x("மேலே வலப்பக்கம் உள்ள +.","The + at the top right.") },
+        { view:"addContact", target:"saveBtn", next:"END",
+          text:x("பெயரை எழுதுங்கள். பிறகு 10 இலக்க எண்ணை எழுதுங்கள். பின்னர் 💾 சேமி பொத்தானைத் தொடுங்கள்.","Type a name. Then type the 10-digit number. Then touch 💾 Save."),
+          hint:x("பெயர் குறைந்தது 2 எழுத்துகள். எண் 10 இலக்கம்.","Name: at least 2 letters. Number: 10 digits."),
+          check:()=>{
+            if ($("inName").value.trim().length < 2) return U("needName");
+            const n = $("inPhone").value.trim().length;
+            if (n !== 10) return U("needPhone", n);
+            return null;
+          },
+          act:()=> { addRow($("inName").value.trim(), $("inPhone").value.trim()); toast(U("toastSaved")); } }
+      ],
+      game:{ rounds:4, pool:[
+        {icon:"➕", t:x("புதிய தொடர்பு","New contact")},
+        {icon:"💾", t:x("சேமி","Save")},
+        {icon:"👥", t:x("தொடர்புகள்","Contacts")},
+        {icon:"🕘", t:x("அழைப்புகள்","Recents")},
+        {icon:"✕", t:x("மூடு","Close")},
+        {icon:"⋮", t:x("மேலும்","More")}
+      ]}
+    },
+    wamsg: {
+      icon:"💬", device:"smart",
+      title:x("வாட்ஸ்அப்பில் செய்தி அனுப்புவது","Send a WhatsApp message"),
+      desc:x("உரையாடலைத் திறந்து செய்தி எழுதி அனுப்புதல்","Open a chat, type a message and send it"),
+      steps:[
+        { view:"home", target:"appWA",
+          text:x("வாட்ஸ்அப் சின்னத்தைத் தொடுங்கள்.","Touch the WhatsApp icon."),
+          hint:x("பச்சை வாட்ஸ்அப் சின்னம்.","Green WhatsApp icon.") },
+        { view:"waList", target:"chatGran",
+          text:x("பேத்தியின் உரையாடலைத் தொடுங்கள்.","Touch the chat with your granddaughter."),
+          hint:x("பேத்தியின் பெயர் உள்ள உரையாடல்.","The chat with the name Granddaughter.") },
+        { view:"waChat", target:"msgIn",
+          text:x("கீழே உள்ள எழுதும் பெட்டியைத் தொடுங்கள். ஒரு செய்தி எழுதுங்கள்.","Touch the message box at the bottom. Type a message."),
+          hint:x("எழுதும் பெட்டியைத் தொடுங்கள்.","Touch the message box.") },
+        { view:"waChat", target:"sendMsg", next:"END",
+          text:x("இப்போது ➤ அனுப்பு பொத்தானைத் தொடுங்கள். செய்தி பறந்து செல்லும்.","Now touch the ➤ Send button. Your message will go."),
+          hint:x("வலப்பக்கம் உள்ள ➤.","The ➤ on the right."),
+          check:()=> $("msgIn").value.trim().length >= 2 ? null : U("typeFirst"),
+          act:()=> { addBubble($("msgIn").value.trim()); $("msgIn").value = ""; toast(U("toastSent")); } }
+      ],
+      game:{ rounds:4, pool:[
+        {icon:"💬", t:x("வாட்ஸ்அப்","WhatsApp")},
+        {icon:"✏️", t:x("எழுதும் பெட்டி","Message box")},
+        {icon:"➤", t:x("அனுப்பு","Send")},
+        {icon:"📎", t:x("இணைப்பு","Attach")},
+        {icon:"🙂", t:x("ஈமோஜி","Emoji")},
+        {icon:"🎤", t:x("குரல்","Voice")}
+      ]}
+    },
+    waphoto: {
+      icon:"📷", device:"smart",
+      title:x("வாட்ஸ்அப்பில் வந்த படத்தைப் பார்ப்பது","See a photo sent on WhatsApp"),
+      desc:x("யாராவது படம் அனுப்பினால் அதை எப்படிப் பார்ப்பது","When someone sends you a picture"),
+      steps:[
+        { view:"home", target:"appWA",
+          text:x("வாட்ஸ்அப் சின்னத்தைத் தொடுங்கள்.","Touch the WhatsApp icon."),
+          hint:x("பச்சை வாட்ஸ்அப் சின்னம்.","Green WhatsApp icon.") },
+        { view:"waList", target:"chatGran",
+          text:x("📷 புகைப்படம் என்று உள்ள பேத்தியின் உரையாடலைத் தொடுங்கள்.","Touch the chat from your granddaughter that says 📷 Photo."),
+          hint:x("📷 புகைப்படம் என்று உள்ள உரையாடல்.","The chat that says 📷 Photo.") },
+        { view:"waChat", target:"photoMsg",
+          text:x("பேத்தி அனுப்பிய படத்தின் மீது தொடுங்கள்.","Touch the picture your granddaughter sent."),
+          hint:x("படத்தின் மீது ஒரு முறை தொடுங்கள்.","Touch the picture once.") },
+        { view:"photo", target:"photoBack", next:"END",
+          text:x("படத்தை மூட, மேலே வலப்பக்கம் உள்ள ✕ குறியைத் தொடுங்கள்.","To close the picture, touch the ✕ at the top right."),
+          hint:x("✕ குறி படத்தை மூடும்.","The ✕ closes the picture.") }
+      ],
+      game:{ rounds:4, pool:[
+        {icon:"📷", t:x("புகைப்படம்","Photo")},
+        {icon:"✕", t:x("மூடு","Close")},
+        {icon:"⋮", t:x("மேலும்","More")},
+        {icon:"🌅", t:x("படம்","Picture")},
+        {icon:"💬", t:x("வாட்ஸ்அப்","WhatsApp")},
+        {icon:"⬅", t:x("பின்செல்","Back")}
+      ]}
+    },
+    wacall: {
+      icon:"🗣️", device:"smart",
+      title:x("வாட்ஸ்அப்பில் குரல் & வீடியோ அழைப்பு","Voice and video call on WhatsApp"),
+      desc:x("வாட்ஸ்அப் மூலம் பேசுவது, முகம் பார்த்துப் பேசுவது","Talk, or see each other on video"),
+      steps:[
+        { view:"home", target:"appWA",
+          text:x("வாட்ஸ்அப் சின்னத்தைத் தொடுங்கள்.","Touch the WhatsApp icon."),
+          hint:x("பச்சை வாட்ஸ்அப் சின்னம்.","Green WhatsApp icon.") },
+        { view:"waList", target:"chatGran",
+          text:x("பேத்தியின் உரையாடலைத் தொடுங்கள்.","Touch the chat with your granddaughter."),
+          hint:x("பேத்தியின் பெயர் உள்ள உரையாடல்.","The chat with the name Granddaughter.") },
+        { view:"waChat", target:"waVoice",
+          text:x("மேலே வலப்பக்கம் உள்ள 📞 குரல் அழைப்பு பொத்தானைத் தொடுங்கள்.","Touch the 📞 voice call button at the top right."),
+          hint:x("மேலே வலப்பக்கம் உள்ள 📞.","The 📞 at the top right.") },
+        { view:"waCall", target:"waEnd",
+          text:x("குரல் அழைப்பு நடக்கிறது. பேசி முடித்ததும் சிவப்பு 📵 பொத்தானை அழுத்துங்கள்.","The voice call is going on. When you finish, press the red 📵 button."),
+          hint:x("சிவப்பு 📵 பொத்தான்.","Red 📵 button.") },
+        { view:"waChat", target:"waVideo",
+          text:x("இப்போது வீடியோ அழைப்பு செய்ய மேலே வலப்பக்கம் உள்ள 📹 பொத்தானைத் தொடுங்கள்.","Now for a video call, touch the 📹 button at the top right."),
+          hint:x("மேலே வலப்பக்கம் உள்ள 📹.","The 📹 at the top right.") },
+        { view:"waVideo", target:"vEnd", next:"END",
+          text:x("வீடியோ அழைப்பு நடக்கிறது. முடிந்ததும் சிவப்பு 📵 பொத்தானை அழுத்துங்கள்.","The video call is going on. When finished, press the red 📵 button."),
+          hint:x("சிவப்பு 📵 பொத்தான்.","Red 📵 button.") }
+      ],
+      game:{ rounds:4, pool:[
+        {icon:"📞", t:x("குரல் அழைப்பு","Voice call")},
+        {icon:"📹", t:x("வீடியோ அழைப்பு","Video call")},
+        {icon:"📵", t:x("அழைப்பை முடி","End call")},
+        {icon:"⋮", t:x("மேலும்","More")},
+        {icon:"💬", t:x("வாட்ஸ்அப்","WhatsApp")},
+        {icon:"✕", t:x("மூடு","Close")}
+      ]}
+    },
+    waattend: {
+      icon:"📹", device:"smart",
+      title:x("வாட்ஸ்அப் அழைப்புக்கு பதில் சொல்வது","Answer a WhatsApp call"),
+      desc:x("வந்த வீடியோ அழைப்பை ஏற்பது அல்லது நிராகரிப்பது","Answer or decline a video call that comes in"),
+      steps:[
+        { view:"waIncoming", target:"answerWA",
+          branch:{ answerWA:"wtalk", declineWA:"END" },
+          info:{ answerWA:x("வீடியோ அழைப்பை ஏற்றீர்கள்.","You answered the video call."), declineWA:x("அழைப்பை நிராகரித்தீர்கள். அதுவும் சரியே!","You declined the call. That is also right!") },
+          text:x("பேத்தி வாட்ஸ்அப்பில் வீடியோ அழைப்பு செய்கிறார். ஏற்கலாம், அல்லது வேண்டாம் என்று நிராகரிக்கலாம். இரண்டுமே சரியானவை.","Your granddaughter is making a WhatsApp video call. You can answer, or decline. Both are correct."),
+          hint:x("ஏற்க: பச்சை பொத்தானை வலப்பக்கம் இழுங்கள். வேண்டாம்: சிவப்பு 📵 பொத்தானைத் தொடுங்கள்.","Answer: slide the green button right. Decline: touch the red 📵 button.") },
+        { id:"wtalk", view:"waVideo", target:"vEnd", next:"END",
+          text:x("இப்போது வீடியோவில் பேசுகிறீர்கள். முடிந்ததும் சிவப்பு 📵 பொத்தானை அழுத்துங்கள்.","You are on the video call. When finished, press the red 📵 button."),
+          hint:x("சிவப்பு 📵 பொத்தான்.","Red 📵 button.") }
+      ],
+      game:{ rounds:4, pool:[
+        {icon:"📹", t:x("வீடியோ அழைப்பு ஏற்க","Answer video call")},
+        {icon:"📵", t:x("நிராகரி","Decline")},
+        {icon:"📞", t:x("குரல் அழைப்பு","Voice call")},
+        {icon:"💬", t:x("வாட்ஸ்அப்","WhatsApp")},
+        {icon:"⋮", t:x("மேலும்","More")},
+        {icon:"🔇", t:x("ஒலி இல்லை","Mute")}
+      ]}
+    },
+    kon: {
+      icon:"🔢", device:"basic",
+      title:x("சிறிய பட்டன் போனை இயக்குவது","Switch ON a keypad phone"),
+      desc:x("சிவப்பு 📵 பொத்தானைச் சில வினாடிகள் பிடித்து இயக்குவது","Hold the red 📵 button for a few seconds to switch it on"),
+      steps:[
+        { k:"off", target:"kPower", hold:true, next:"END",
+          act:()=>setK("on"),
+          text:x("போன் அணைந்துள்ளது. கீழே வலப்பக்கம் உள்ள சிவப்பு 📵 பொத்தானைச் சில வினாடிகள் அழுத்திப் பிடியுங்கள். திரை ஒளிரும்.","The phone is off. Press and hold the red 📵 button at the bottom right for a few seconds. The screen will light up."),
+          hint:x("சிவப்பு 📵 பொத்தானைப் பிடியுங்கள்.","Hold the red 📵 button.") }
+      ],
+      game:{ rounds:4, pool:[
+        {icon:"📵", t:x("சிவப்பு 📵 (பிடி)","Red 📵 (hold)"), hold:true},
+        {icon:"📞", t:x("பச்சை பொத்தான்","Green button")},
+        {icon:"⌨️", t:x("எண் பொத்தான்","Number keys")},
+        {icon:"✉️", t:x("செய்தி","Message")},
+        {icon:"🔔", t:x("மணி","Ring tone")},
+        {icon:"🔒", t:x("பூட்டு","Lock")}
+      ]}
+    },
+    koff: {
+      icon:"🔴", device:"basic",
+      title:x("சிறிய பட்டன் போனை அணைப்பது","Switch OFF a keypad phone"),
+      desc:x("சிவப்பு 📵 பொத்தானைச் சில வினாடிகள் பிடித்து அணைப்பது","Hold the red 📵 button for a few seconds to switch it off"),
+      steps:[
+        { k:"on", target:"kPower", hold:true, next:"END",
+          act:()=>setK("off"),
+          text:x("போன் இயங்குகிறது. கீழே வலப்பக்கம் உள்ள சிவப்பு 📵 பொத்தானைச் சில வினாடிகள் அழுத்திப் பிடியுங்கள். திரை அணைந்துவிடும்.","The phone is on. Press and hold the red 📵 button at the bottom right for a few seconds. The screen will go off."),
+          hint:x("சிவப்பு 📵 பொத்தானைப் பிடியுங்கள்.","Hold the red 📵 button.") }
+      ],
+      game:{ rounds:4, pool:[
+        {icon:"📵", t:x("சிவப்பு 📵 (பிடி)","Red 📵 (hold)"), hold:true},
+        {icon:"📞", t:x("பச்சை பொத்தான்","Green button")},
+        {icon:"⌨️", t:x("எண் பொத்தான்","Number keys")},
+        {icon:"✉️", t:x("செய்தி","Message")},
+        {icon:"🔔", t:x("மணி","Ring tone")},
+        {icon:"🔒", t:x("பூட்டு","Lock")}
+      ]}
+    },
+    sim: {
+      icon:"🪪", device:"smart",
+      title:x("சிம் கார்டை எடுத்து மீண்டும் வைப்பது","Take out and put back the SIM card"),
+      desc:x("பின் கவர், போனைச் சுழற்றி இடப்பக்க துளை, சிம் டிரே","Back cover, turning the phone to the left-side hole, SIM tray"),
+      steps:[
+        { view:"home", target:"power", hold:true,
+          text:x("முதலில் போனை அணையுங்கள். வலப்பக்கம் உள்ள POWER பொத்தானைச் சில வினாடிகள் அழுத்திப் பிடியுங்கள்.","First switch the phone off. Press and hold the POWER button on the right side for a few seconds."),
+          hint:x("POWER பொத்தானைப் பிடியுங்கள்.","Press and hold POWER.") },
+        { view:"poweroff", target:"powerSlide",
+          text:x("'அணை' பட்டையை வலப்பக்கம் இழுங்கள்.","Drag the 'Power off' bar to the right."),
+          hint:x("விரலால் வலப்பக்கம் இழுங்கள்.","Drag it right with your finger.") },
+        { view:"back", target:"backCover",
+          text:x("போனைத் திருப்புங்கள். பின் கவரை எடுக்க 'கவரை எடு' பொத்தானைத் தொடுங்கள்.","Turn the phone over. Touch 'Remove the back cover' to take the cover off."),
+          hint:x("'பின் கவரை எடு' பொத்தான்.","'Remove the back cover' button.") },
+        { view:"backOpen", target:"rotateBtn",
+          text:x("இப்போது போனைச் சுழற்றுங்கள். இடப்பக்கம் உங்கள் பக்கம் வருமாறு திருப்பி, 'போனை சுழற்று' பொத்தானைத் தொடுங்கள்.","Now turn the phone so its LEFT side faces you. Touch the 'Turn the phone' button."),
+          hint:x("'போனை சுழற்று' பொத்தான்.","'Turn the phone' button.") },
+        { view:"side", target:"simHole",
+          text:x("இடப்பக்கம் உள்ள சிறிய துளையைப் பாருங்கள். அதில் ஊசி அல்லது பேப்பர் கிளிப்பை மெதுவாக அழுத்துங்கள்.","Look at the small hole on the left side. Gently push a pin or paper clip into it."),
+          hint:x("சிறிய துளையைத் தொடுங்கள்.","Touch the small hole.") },
+        { view:"trayOut", target:"simCard",
+          text:x("சிம் டிரே வெளியே வந்துவிட்டது. டிரேயிலிருந்து சிம் கார்டை எடுங்கள்.","The SIM tray has come out. Take the SIM card out of the tray."),
+          hint:x("💳 சிம் கார்டைத் தொடுங்கள்.","Touch the 💳 SIM card.") },
+        { view:"simTaken", target:"cardBack",
+          text:x("சிம் கார்டு இப்போது உங்கள் கையில். சிம் கார்டை டிரேயில் வைக்க 'டிரேயில் வையுங்கள்' என்பதைத் தொடுங்கள். தங்க நிற பகுதி கீழே பார்க்க வேண்டும்.","The SIM card is in your hand. Touch 'Place it in the tray'. The gold part must face down."),
+          hint:x("தங்க நிற பகுதி கீழே.","Gold part facing down.") },
+        { view:"trayOut", target:"trayIn",
+          text:x("சிம் கார்டு டிரேயில் உள்ளது. டிரேயை உள்ளே தள்ளுங்கள்.","The SIM card is in the tray. Push the tray in."),
+          hint:x("⬅ டிரேயை உள்ளே தள்ளு.","⬅ Push the tray in.") },
+        { view:"backOpen", target:"coverClose", next:"END",
+          text:x("இப்போது பின் கவரை மூடுங்கள். சிம் கார்டு சரியாக வைக்கப்பட்டது.","Now put the back cover back on. The SIM card is in place."),
+          hint:x("🔒 கவரை மூடு.","🔒 Put the cover back.") }
+      ],
+      game:{ rounds:4, pool:[
+        {icon:"📌", t:x("ஊசி / பேப்பர் கிளிப்","Pin / paper clip")},
+        {icon:"🪪", t:x("சிம் கார்டு","SIM card")},
+        {icon:"📦", t:x("சிம் டிரே","SIM tray")},
+        {icon:"🔋", t:x("பேட்டரி","Battery")},
+        {icon:"🔧", t:x("பின் கவர்","Back cover")},
+        {icon:"🔄", t:x("போனை சுழற்று","Turn the phone")}
+      ]}
+    },
+    settings: {
+      icon:"⚙️", device:"smart",
+      title:x("விரைவு அமைப்புகள்","Quick settings"),
+      desc:x("பிரகாசம், டார்ச், இருண்ட பயன்முறை","Brightness, torch and dark mode"),
+      steps:[
+        { view:"home", target:"panel",
+          text:x("திரையின் மேல் பகுதியிலிருந்து விரலால் கீழே இழுங்கள். விரைவு அமைப்புகள் திறக்கும்.","Drag your finger down from the top of the screen. Quick settings will open."),
+          hint:x("மேலே நேரம் உள்ள பட்டையிலிருந்து கீழே இழுக்கவும்.","Drag down from the bar with the time.") },
+        { view:"panel", target:null,
+          text:x("பிரகாசத்தை மாற்ற ☀️ பட்டையை இடமோ வலமோ நகர்த்துங்கள்.","To change the brightness, move the ☀️ slider left or right."),
+          hint:x("பட்டையை விரலால் இழுங்கள்.","Drag the slider with your finger."),
+          valid:()=> Math.abs(+$("brightRange").value - 80) >= 15 },
+        { view:"panel", target:"torch", act:()=>toggleTile("torch"),
+          text:x("🔦 டார்ச் பொத்தானைத் தொடுங்கள். விளக்கு எரியும்.","Touch the 🔦 Torch button. The light will turn on."),
+          hint:x("🔦 டார்ச் பொத்தான்.","🔦 Torch button.") },
+        { view:"panel", target:"torch", act:()=>toggleTile("torch"),
+          text:x("அதை அணைக்க மீண்டும் 🔦 டார்ச் பொத்தானைத் தொடுங்கள்.","To turn it off, touch the 🔦 Torch button again."),
+          hint:x("மீண்டும் 🔦 பொத்தான்.","🔦 button again.") },
+        { view:"panel", target:"dark", act:()=>toggleTile("dark"),
+          text:x("🌙 இருண்ட பயன்முறை பொத்தானைத் தொடுங்கள். திரை இருண்டுபோகும்.","Touch the 🌙 Dark mode button. The screen will get darker."),
+          hint:x("🌙 இருண்ட பயன்முறை பொத்தான்.","🌙 Dark mode button.") },
+        { view:"panel", target:"dark", act:()=>toggleTile("dark"),
+          text:x("மீண்டும் 🌙 பொத்தானைத் தொடுங்கள். திரை பழையபடி வரும்.","Touch 🌙 again. The screen will go back to normal."),
+          hint:x("மீண்டும் 🌙 பொத்தான்.","🌙 button again.") },
+        { view:"panel", target:"closePanel", next:"END",
+          text:x("பேனலை மூட, கீழே உள்ள பட்டையை மேல் நோக்கி இழுங்கள்.","To close the panel, drag the bar at the bottom upwards."),
+          hint:x("↑ மேலே இழுத்து மூடுங்கள்.","Swipe up ↑ to close.") }
+      ],
+      game:{ rounds:4, pool:[
+        {icon:"☀️", t:x("பிரகாசம்","Brightness")},
+        {icon:"🔦", t:x("டார்ச்","Torch")},
+        {icon:"🌙", t:x("இருண்ட பயன்முறை","Dark mode")},
+        {icon:"🔔", t:x("ஒலி","Sound")},
+        {icon:"📶", t:x("மொபைல் டேட்டா","Mobile data")},
+        {icon:"🌐", t:x("இணையம்","Internet")}
+      ]}
+    }
+  };
+  const LESSON_ORDER = ["basics","poff","call","contacts","wamsg","waphoto","wacall","waattend","kon","koff","sim","settings"];
+  const NEXT = {};
+  LESSON_ORDER.forEach((k, i) => NEXT[k] = LESSON_ORDER[i + 1] || null);
+
+  // ---------- State ----------
+  let mod = null, modKey = null, idx = 0, running = false, typed = "", hist = [];
+  let timerId = null, seconds = 0, audioCtx = null, drag = null, vol = 50, volTimer = null;
+  let holdTimer = null, holdEl = null, suppressClick = false, kState = "off";
+  let gRound = 0, gWrong = 0, gTarget = null, gPool = [], gHold = null, gActive = false, gScreen = "lesson", gStars = 0;
+
+  // ---------- Voice and dial tones ----------
+  function speak(str) {
+    if (!progress.sound || !("speechSynthesis" in window) || !str) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(str);
+    const code = lang === "ta" ? "ta" : "en";
+    u.lang = lang === "ta" ? "ta-IN" : "en-IN";
+    u.rate = 0.95;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(code));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+
+  const DTMF = { "1":[697,1209],"2":[697,1336],"3":[697,1477],"4":[770,1209],"5":[770,1336],"6":[770,1477],
+    "7":[852,1209],"8":[852,1336],"9":[852,1477],"*":[941,1209],"0":[941,1336],"#":[941,1477] };
+  function playDTMF(d) {
+    if (!progress.sound) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const t = audioCtx.currentTime;
+      (DTMF[d] || []).forEach(freq => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.2, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+        o.connect(g).connect(audioCtx.destination);
+        o.start(t); o.stop(t + 0.16);
+      });
+    } catch (e) {}
+  }
+
+  // ---------- Language ----------
+  function updateTop() {
+    $("langBtn").textContent = U("langBtn");
+    $("themeBtn").textContent = "🌓 " + U("themeTxt");
+    $("sizeBtn").textContent = (document.body.classList.contains("big-text") ? "A− " : "A+ ") + U("sizeTxt");
+    $("soundBtn").textContent = progress.sound ? U("sound") : U("soundOff");
+    $("menuBtn").textContent = U("homeBtn");
+    $("navStart").textContent = U("lessonsBtn");
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i]").forEach(el => el.textContent = U(el.dataset.i));
+    document.querySelectorAll("[data-ph]").forEach(el => el.placeholder = U(el.dataset.ph));
+    updateTop();
+    $("backBtn").textContent = U("back");
+    setK(kState);
+    renderCards();
+    const inStage = !$("stage").classList.contains("hidden");
+    if (inStage && mod) {
+      if (gScreen === "result") renderResult(gStars);
+      else if (gActive) renderGame();
+      else renderStepText(false);
+    }
+  }
+
+  $("langBtn").addEventListener("click", () => {
+    lang = lang === "ta" ? "en" : "ta";
+    progress = getProgress(); progress.lang = lang; saveProgress(progress);
+    applyLang();
+  });
+  $("soundBtn").addEventListener("click", () => {
+    progress.sound = !progress.sound;
+    saveProgress(progress);
+    updateTop();
+    if (!progress.sound && "speechSynthesis" in window) speechSynthesis.cancel();
+  });
+  $("themeBtn").addEventListener("click", () => document.body.classList.toggle("dark"));
+  $("sizeBtn").addEventListener("click", () => {
+    document.body.classList.toggle("big-text");
+    updateTop();
+  });
+
+  // ---------- Landing ----------
+  function renderCards() {
+    progress = getProgress();
+    const wrap = $("cards");
+    wrap.innerHTML = "";
+    Object.entries(MODULES).forEach(([key, m]) => {
+      const st = progress.stars[key] || 0;
+      const card = document.createElement("div");
+      card.className = "lcard reveal";
+      card.tabIndex = 0;
+      card.innerHTML = `
+        ${st ? `<span class="badge-done">✓ ${U("done")}</span>` : ""}
+        <div class="ico">${m.icon}</div>
+        <h3>${tx(m.title)}</h3>
+        <p>${tx(m.desc)}</p>
+        <div class="lmeta">
+          <span class="chip">${m.steps.length} ${U("steps")}</span>
+          <span class="chip ok">🎮 ${U("game")}</span>
+          <span class="chip">${st ? "⭐".repeat(st) : U("noStars")}</span>
+        </div>`;
+      card.addEventListener("click", () => startModule(key));
+      card.addEventListener("keydown", e => { if (e.key === "Enter") startModule(key); });
+      tilt(card);
+      wrap.appendChild(card);
+      io.observe(card);
+    });
+    const done = Object.keys(progress.stars).length;
+    const stars = Object.values(progress.stars).reduce((a, b) => a + b, 0);
+    countUp($("statLessons"), Object.keys(MODULES).length);
+    countUp($("statGames"), Object.keys(MODULES).length);
+    countUp($("statDone"), done);
+    countUp($("statStars"), stars);
+  }
+
+  function showMenu() {
+    running = false; gActive = false; gScreen = "lesson";
+    stopTimer(); cancelHold(); clearTargets();
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    $("landing").classList.remove("hidden");
+    $("stage").classList.add("hidden");
+    $("menuBtn").classList.add("hidden");
+    renderCards();
+    window.scrollTo(0, 0);
+  }
+  $("menuBtn").addEventListener("click", showMenu);
+  $("navStart").addEventListener("click", () => $("lessons").scrollIntoView({ behavior:"smooth" }));
+  $("startBtn").addEventListener("click", () => $("lessons").scrollIntoView({ behavior:"smooth" }));
+  $("howBtn").addEventListener("click", () => $("how").scrollIntoView({ behavior:"smooth" }));
+  document.querySelectorAll("[data-start]").forEach(el => el.addEventListener("click", () => startModule(el.dataset.start)));
+
+  // ---------- Lesson flow ----------
+  function clearTargets() { document.querySelectorAll(".target").forEach(el => el.classList.remove("target")); }
+
+  function startModule(key) {
+    modKey = key; mod = MODULES[key]; idx = 0; hist = []; running = true; gActive = false; gScreen = "lesson";
+    resetState();
+    $("landing").classList.add("hidden");
+    $("stage").classList.remove("hidden");
+    $("menuBtn").classList.remove("hidden");
+    $("phone").classList.toggle("hidden", mod.device === "basic");
+    $("kphone").classList.toggle("hidden", mod.device !== "basic");
+    $("lessonBox").classList.remove("hidden");
+    $("gameBox").classList.add("hidden");
+    window.scrollTo(0, 0);
+    render();
+  }
+
+  function resetState() {
+    typed = "";
+    $("display").textContent = "";
+    $("inName").value = ""; $("inPhone").value = ""; $("msgIn").value = "";
+    $("brightRange").value = 80;
+    applyBrightness();
+    screenEl.classList.remove("dark");
+    phoneEl.classList.remove("glow", "shake");
+    document.querySelectorAll(".tile").forEach(t => t.classList.remove("on"));
+    $("qpanel").classList.remove("open");
+    document.querySelectorAll("#contactList .dyn, #chatBox .sent").forEach(r => r.remove());
+    showTab("dialer");
+    stopTimer(); cancelHold(); clearTargets();
+    $("toast").classList.remove("show");
+  }
+
+  function setGuide(text, animate) {
+    const box = $("guideText");
+    box.textContent = "";
+    if (!animate) { box.textContent = text; return; }
+    text.split(" ").forEach((w, i) => {
+      if (i) box.appendChild(document.createTextNode(" "));
+      const s = document.createElement("span");
+      s.className = "w";
+      s.style.animationDelay = (i * 70) + "ms";
+      s.textContent = w;
+      box.appendChild(s);
+    });
+  }
+
+  function renderStepText(animate) {
+    const s = mod.steps[idx];
+    setGuide(tx(s.text), animate);
+    $("hint").textContent = tx(s.hint || "");
+    $("hint").classList.remove("warn");
+    $("stepCount").textContent = `${U("stepLabel")} ${idx + 1} / ${mod.steps.length}`;
+    $("lessonName").textContent = `${mod.icon} ${tx(mod.title)}`;
+    $("fill").style.width = (idx / mod.steps.length * 100) + "%";
+    $("backBtn").disabled = hist.length === 0;
+  }
+
+  function render() {
+    const s = mod.steps[idx];
+    $("lessonBox").classList.remove("hidden");
+    $("gameBox").classList.add("hidden");
+    clearTargets();
+    if (mod.device === "basic") setK(s.k); else setView(s.view);
+    renderStepText(true);
+    if (s.target) {
+      const el = document.querySelector(`[data-id="${s.target}"]`);
+      if (el) el.classList.add("target");
+    }
+    speak(tx(s.text));
+  }
+
+  function goTo(i) { hist.push(idx); idx = i; render(); }
+  function jump(id) {
+    if (id === "END") return finish();
+    const i = mod.steps.findIndex(st => st.id === id);
+    if (i < 0) return finish();
+    goTo(i);
+  }
+  function advance(s) {
+    if (s.next) return jump(s.next);
+    if (idx + 1 >= mod.steps.length) return finish();
+    goTo(idx + 1);
+  }
+  function goBack() {
+    if (!running || !hist.length) return;
+    idx = hist.pop();
+    render();
+  }
+  function finish() {
+    running = false;
+    stopTimer(); cancelHold(); clearTargets();
+    if (mod.device !== "basic") setView("home");
+    $("fill").style.width = "100%";
+    startGame();
+  }
+
+  function setView(name) {
+    const isPhone = name in PHONE_TABS;
+    const key = isPhone ? "phoneapp" : (name === "panel" ? "home" : name);
+    document.querySelectorAll("#screen .view").forEach(v => v.classList.toggle("active", v.dataset.view === key));
+    $("qpanel").classList.toggle("open", name === "panel");
+    if (isPhone) showTab(name);
+    if (["call", "waCall", "waVideo"].includes(name)) startTimer(); else stopTimer();
+  }
+
+  function showTab(name) {
+    document.querySelectorAll(".tabpanel").forEach(p => p.classList.toggle("active", p.dataset.panel === name));
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.id === PHONE_TABS[name]));
+  }
+
+  function setK(state) {
+    kState = state;
+    const on = state === "on";
+    $("kphone").classList.toggle("kon", on);
+    const sc = $("kScreen");
+    sc.classList.toggle("off", !on);
+    sc.textContent = on ? "10:30 · " + U("ready") : U("offK");
+  }
+
+  function warnMsg(msg) {
+    const m = msg || U("wrongBtn");
+    $("hint").textContent = m;
+    $("hint").classList.add("warn");
+    phoneEl.classList.remove("shake");
+    void phoneEl.offsetWidth;
+    phoneEl.classList.add("shake");
+    speak(m);
+  }
+
+  function toast(o) {
+    const t = $("toast");
+    const m = T(o);
+    t.textContent = m;
+    t.classList.add("show");
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove("show"), 1800);
+    speak(m);
+  }
+
+  function ripple(e, el) {
+    if (!e || !el) return;
+    const r = document.createElement("span");
+    const rect = el.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    r.className = "ripple";
+    r.style.width = r.style.height = size + "px";
+    r.style.left = (e.clientX - rect.left - size / 2) + "px";
+    r.style.top = (e.clientY - rect.top - size / 2) + "px";
+    el.appendChild(r);
+    setTimeout(() => r.remove(), 600);
+  }
+
+  // One handler for every tap, swipe and hold
+  function activate(id, e, el) {
+    if (!running || !mod) return;
+    const s = mod.steps[idx];
+
+    if (id.startsWith("key-")) {
+      const d = id.slice(4);
+      playDTMF(d);
+      if (s.typing) {
+        if (typed.length < 10) typeDigit(d); else warnMsg(U("digitsFull"));
+      } else warnMsg();
+      return;
+    }
+
+    if (id.startsWith("tab")) {
+      showTab(TAB_OF[id]);
+      if (s.target === id) { ripple(e, el); advance(s); }
+      return;
+    }
+
+    const nxt = s.branch && s.branch[id];
+    if (!nxt && id !== s.target) { warnMsg(); return; }
+
+    ripple(e, el);
+    if (s.check) {
+      const err = s.check();
+      if (err) { warnMsg(err); return; }
+    }
+    if (s.info && s.info[id]) toast(s.info[id]);
+    if (s.act) s.act();
+    if (nxt) return jump(nxt);
+    advance(s);
+  }
+
+  // Taps
+  document.addEventListener("click", e => {
+    if (suppressClick) { suppressClick = false; return; }
+    if (!running) return;
+    const el = e.target.closest("[data-id]");
+    if (!el || el.dataset.swipe) return;
+    const s = mod.steps[idx];
+    if (el.tagName === "INPUT" && el.dataset.id !== s.target) return;
+    if (s.hold && el.dataset.id === s.target && el.hasAttribute("data-hold")) { warnMsg(U("holdMsg")); return; }
+    activate(el.dataset.id, e, el);
+  });
+
+  // Press and hold (power buttons, only where the step asks for it)
+  function cancelHold() {
+    clearTimeout(holdTimer); holdTimer = null;
+    if (holdEl) holdEl.classList.remove("holding");
+    holdEl = null;
+  }
+  document.addEventListener("pointerdown", e => {
+    suppressClick = false;
+    cancelHold();
+    if (!running || !mod) return;
+    const el = e.target.closest("[data-hold]");
+    if (!el) return;
+    const s = mod.steps[idx];
+    if (!s.hold || el.dataset.id !== s.target) return;
+    holdEl = el;
+    el.classList.add("holding");
+    holdTimer = setTimeout(() => {
+      const id = el.dataset.id;
+      holdEl = null; holdTimer = null;
+      el.classList.remove("holding");
+      suppressClick = true;
+      activate(id, null, null);
+    }, 900);
+  });
+  document.addEventListener("pointerup", cancelHold);
+  document.addEventListener("pointercancel", cancelHold);
+
+  // Swipes
+  screenEl.addEventListener("pointerdown", e => {
+    const el = e.target.closest("[data-swipe]");
+    if (el) drag = { el, sx: e.clientX, sy: e.clientY };
+  });
+  document.addEventListener("pointerup", e => {
+    if (!drag) return;
+    const { el, sx, sy } = drag;
+    drag = null;
+    if (!running || !mod) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy, dir = el.dataset.swipe;
+    const ok = dir === "up" ? dy < -50 : dir === "down" ? dy > 50 : dir === "right" ? dx > 80 : false;
+    const s = mod.steps[idx];
+    const id = el.dataset.id;
+    const relevant = id === s.target || (s.branch && s.branch[id]);
+    if (!ok) { if (relevant) warnMsg(U("swipeMsg")); return; }
+    activate(id, null, el);
+  });
+
+  // Slider and typed-input steps
+  document.addEventListener("input", e => {
+    if (e.target.id === "brightRange") applyBrightness();
+    if (!running || !mod) return;
+    const s = mod.steps[idx];
+    if (s.valid && s.valid()) advance(s);
+  });
+
+  // ---------- Mini games (touch or hold the named button) ----------
+  function startGame() {
+    const g = MODULES[modKey].game;
+    gPool = g.pool; gRound = 0; gWrong = 0; gTarget = null; gActive = true; gScreen = "game";
+    $("lessonBox").classList.add("hidden");
+    $("gameBox").classList.remove("hidden");
+    nextRound();
+  }
+
+  function nextRound() {
+    const g = MODULES[modKey].game;
+    if (gRound >= g.rounds) return showGameResult();
+    let pick;
+    do { pick = gPool[Math.random() * gPool.length | 0]; } while (pick === gTarget && gPool.length > 1);
+    gTarget = pick;
+    gRound++;
+    renderGame();
+    speak(`${pick.hold ? U("gameHold") : U("gameTouch")} ${tx(pick.t)}`);
+  }
+
+  function renderGame() {
+    const g = MODULES[modKey].game;
+    const it = gTarget;
+    $("stepCount").textContent = U("game");
+    $("lessonName").textContent = `${mod.icon} ${tx(mod.title)}`;
+    $("fill").style.width = "100%";
+    $("gameBox").innerHTML = `
+      <div class="game-title">🎮 ${U("game")} · ${gRound} / ${g.rounds}</div>
+      <div class="game-prompt">${it.hold ? U("gameHold") : U("gameTouch")}</div>
+      <div class="game-target">${it.icon} ${tx(it.t)}</div>
+      <div class="game-grid"></div>
+      <div class="game-msg" id="gameMsg"></div>`;
+    const grid = $("gameBox").querySelector(".game-grid");
+    gPool.forEach(p => {
+      const b = document.createElement("button");
+      b.className = "game-btn";
+      b.innerHTML = `<span class="gi">${p.icon}</span><span class="gt">${tx(p.t)}</span>`;
+      if (p.hold) {
+        const begin = () => {
+          if (b.disabled) return;
+          b.classList.add("holding");
+          clearTimeout(gHold);
+          gHold = setTimeout(() => { gHold = null; b.classList.remove("holding"); gameHit(b, p); }, 900);
+        };
+        const end = () => { clearTimeout(gHold); gHold = null; b.classList.remove("holding"); };
+        b.addEventListener("pointerdown", begin);
+        ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, end));
+        b.addEventListener("click", () => { if (!b.disabled) $("gameMsg").textContent = U("gameHold"); });
+      } else {
+        b.addEventListener("click", () => gameHit(b, p));
+      }
+      grid.appendChild(b);
+    });
+  }
+
+  function gameHit(btn, p) {
+    if (!gActive || btn.disabled) return;
+    if (p === gTarget) {
+      btn.classList.add("right");
+      document.querySelectorAll("#gameBox .game-btn").forEach(b => b.disabled = true);
+      $("gameMsg").textContent = U("gameRight");
+      speak(U("gameRight"));
+      setTimeout(() => { if (gActive) nextRound(); }, 900);
+    } else {
+      gWrong++;
+      btn.classList.add("wrong");
+      btn.animate([{ transform:"translateX(0)" }, { transform:"translateX(-8px)" }, { transform:"translateX(8px)" }, { transform:"translateX(0)" }], { duration:300 });
+      $("gameMsg").textContent = U("gameTry");
+      speak(U("gameTry"));
+    }
+  }
+
+  function showGameResult() {
+    gActive = false;
+    gStars = gWrong === 0 ? 3 : gWrong <= 2 ? 2 : 1;
+    progress = getProgress();
+    progress.stars[modKey] = Math.max(progress.stars[modKey] || 0, gStars);
+    saveProgress(progress);
+    renderResult(gStars);
+    if (gStars === 3) confetti(160); else if (gStars === 2) confetti(50);
+    speak(U(gWrong === 0 ? "praiseAll" : "praiseSome"));
+  }
+
+  function renderResult(stars) {
+    gScreen = "result";
+    const nk = NEXT[modKey];
+    $("stepCount").textContent = U("game");
+    $("gameBox").innerHTML = `
+      <div class="result">
+        <div class="stars">${"⭐".repeat(stars)}</div>
+        <h2>${U("gameDone")}</h2>
+        <p>${U(gWrong === 0 ? "praiseAll" : "praiseSome")}</p>
+        <button class="btn primary" id="rNext">${nk ? U("nextLesson") : U("backLessons")}</button>
+        <button class="btn" id="rReplay">${U("replayLesson")}</button>
+        <button class="btn" id="rMenu">${U("toHome")}</button>
+      </div>`;
+    $("rNext").addEventListener("click", () => nk ? startModule(nk) : showMenu());
+    $("rReplay").addEventListener("click", () => startModule(modKey));
+    $("rMenu").addEventListener("click", showMenu);
+  }
+
+  // ---------- Phone actions ----------
+  function changeVol(delta) {
+    vol = Math.max(0, Math.min(100, vol + delta));
+    $("volFill").style.height = vol + "%";
+    const p = $("volpanel");
+    p.classList.add("show");
+    clearTimeout(volTimer);
+    volTimer = setTimeout(() => p.classList.remove("show"), 1800);
+  }
+
+  function typeDigit(d) {
+    typed += d;
+    $("display").textContent = typed.split("").join(" ");
+    const k = document.querySelector(`[data-id="key-${d}"]`);
+    if (k) k.animate([{ transform:"scale(.82)" }, { transform:"scale(1.08)" }, { transform:"scale(1)" }], { duration:220 });
+  }
+
+  function addRow(name, phone) {
+    const row = document.createElement("div");
+    row.className = "row dyn";
+    row.innerHTML = `<div class="dp dp-nature">🌳</div><div><div class="name"></div><div class="num"></div></div>`;
+    row.querySelector(".name").textContent = name;
+    row.querySelector(".num").textContent = phone;
+    $("contactList").appendChild(row);
+  }
+
+  // Sent message: one tick, then two ticks, then two blue ticks with "Seen"
+  function addBubble(text) {
+    const b = document.createElement("div");
+    b.className = "bub me sent";
+    const body = document.createElement("div");
+    body.textContent = text;
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const tk = document.createElement("span");
+    tk.className = "tk";
+    tk.textContent = "✓";
+    meta.appendChild(tk);
+    b.appendChild(body);
+    b.appendChild(meta);
+    $("chatBox").appendChild(b);
+    $("chatBox").scrollTop = $("chatBox").scrollHeight;
+    setTimeout(() => { tk.textContent = "✓✓"; }, 700);
+    setTimeout(() => { tk.textContent = "✓✓ " + U("seen"); tk.classList.add("seen"); }, 1800);
+  }
+
+  function applyBrightness() {
+    const v = +$("brightRange").value;
+    screenEl.style.filter = `brightness(${0.3 + v / 100 * 0.7})`;
+  }
+
+  function toggleTile(name) {
+    const t = $("t-" + name);
+    t.classList.toggle("on");
+    const on = t.classList.contains("on");
+    if (name === "dark") screenEl.classList.toggle("dark", on);
+    if (name === "torch") phoneEl.classList.toggle("glow", on);
+  }
+
+  function startTimer() {
+    stopTimer();
+    seconds = 0;
+    document.querySelectorAll(".timer").forEach(t => t.textContent = "00:00");
+    timerId = setInterval(() => {
+      seconds++;
+      const str = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+      document.querySelectorAll(".timer").forEach(t => t.textContent = str);
+    }, 1000);
+  }
+  function stopTimer() { clearInterval(timerId); timerId = null; }
+
+  // Controls
+  $("listenBtn").addEventListener("click", () => { if (mod && running) speak(tx(mod.steps[idx].text)); });
+  $("repeatBtn").addEventListener("click", () => { if (mod && running) speak(tx(mod.steps[idx].text)); });
+  $("restartBtn").addEventListener("click", () => { if (mod) startModule(modKey); });
+  $("backBtn").addEventListener("click", goBack);
+
+  // ---------- Build keypads and icons ----------
+  const keypad = $("keypad");
+  ["1","2","3","4","5","6","7","8","9","*","0","#"].forEach(d => {
+    const b = document.createElement("button");
+    b.className = "key";
+    b.textContent = d;
+    b.dataset.id = "key-" + d;
+    keypad.appendChild(b);
+  });
+  const kkeys = $("kkeys");
+  ["1","2","3","4","5","6","7","8","9","*","0","#"].forEach(d => {
+    const b = document.createElement("button");
+    b.className = "kkey";
+    b.textContent = d;
+    b.dataset.id = "kdecoy";
+    kkeys.appendChild(b);
+  });
+  document.querySelectorAll("[data-wa]").forEach(el => el.innerHTML = WA_ICON);
+
+  // ---------- Visual effects ----------
+  (function () {
+    const box = document.createElement("div");
+    box.className = "bubbles";
+    document.body.prepend(box);
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement("span");
+      b.className = "bubble";
+      const s = 20 + Math.random() * 60;
+      Object.assign(b.style, {
+        width: s + "px", height: s + "px",
+        left: Math.random() * 100 + "%",
+        animationDuration: (8 + Math.random() * 10) + "s",
+        animationDelay: (-Math.random() * 12) + "s"
+      });
+      box.appendChild(b);
+    }
+  })();
+
+  function tilt(el) {
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - .5;
+      const py = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(700px) rotateX(${-py * 10}deg) rotateY(${px * 10}deg) translateY(-4px)`;
+    });
+    el.addEventListener("pointerleave", () => el.style.transform = "");
+  }
+  tilt($("mockWrap"));
+
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll(".stats, .sec, .feat, .step3, .tips, .foot").forEach((el, i) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = (i % 6) * 70 + "ms";
+    io.observe(el);
+  });
+
+  function countUp(el, to) {
+    el.textContent = "0";
+    const t0 = performance.now();
+    (function f(t) {
+      const k = Math.min(1, (t - t0) / 700);
+      el.textContent = Math.round(to * k);
+      if (k < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+
+  function confetti(n = 120) {
+    const c = document.createElement("canvas");
+    c.className = "confetti";
+    document.body.appendChild(c);
+    const ctx = c.getContext("2d");
+    c.width = innerWidth; c.height = innerHeight;
+    const colors = ["#f59e0b", "#4f46e5", "#db2777", "#16a34a", "#22d3ee"];
+    const parts = Array.from({ length: n }, () => ({
+      x: innerWidth / 2, y: innerHeight / 3,
+      vx: (Math.random() - .5) * 14, vy: -Math.random() * 12 - 4,
+      s: Math.random() * 8 + 4, r: Math.random() * 6, vr: (Math.random() - .5) * .3,
+      c: colors[Math.random() * colors.length | 0]
+    }));
+    let f = 0;
+    (function tick() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      parts.forEach(p => {
+        p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+        ctx.restore();
+      });
+      if (++f < 180) requestAnimationFrame(tick); else c.remove();
+    })();
+  }
+
+  // ---------- Start ----------
+  applyLang();
+</script>
+</body>
+</html>
